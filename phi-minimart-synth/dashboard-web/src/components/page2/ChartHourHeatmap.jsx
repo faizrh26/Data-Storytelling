@@ -1,59 +1,109 @@
 import React, { useMemo } from 'react';
 import jam from '../../data/jam_profil.json';
 import EChartBox from '../EChartBox';
-import { normalizeHourlyHeatmap } from '../../utils/chartTransforms';
+import { computeProfilePeaks } from '../../utils/chartTransforms';
 
 const PROFILES = ['Kampus', 'Kawasan industri', 'Kota komoditas', 'Perkantoran', 'Perumahan', 'Wisata'];
 
 export default function ChartHourHeatmap({ filter }) {
-  const { cells } = useMemo(() => normalizeHourlyHeatmap(jam.hourly, filter), [filter]);
-  const yCats = filter.profil !== 'all' ? [filter.profil] : PROFILES;
+  const peaks = useMemo(() => computeProfilePeaks(jam.hourly, filter, PROFILES), [filter]);
+  const maxPct = Math.ceil(Math.max(10, ...peaks.map((p) => p.peakPct)));
   const xCats = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0') + ':00');
-  const byKey = {};
-  for (const c of cells) byKey[`${c.profil}|${c.jam}`] = c;
-  const data = [];
-  let maxPct = 0;
-  yCats.forEach((y, yi) => {
-    xCats.forEach((x, xi) => {
-      const c = byKey[`${y}|${xi}`];
-      const pct = c ? c.pct : 0;
-      if (pct > maxPct) maxPct = pct;
-      data.push([xi, yi, pct, c ? c.raw : 0]);
+
+  const option = useMemo(() => {
+    const n = peaks.length;
+    const cols = n <= 1 ? 1 : 2;
+    const rowsCount = Math.ceil(n / cols);
+    const series = peaks.map((p, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      return {
+        name: p.profil,
+        type: 'line',
+        smooth: true,
+        xAxisIndex: i,
+        yAxisIndex: i,
+        data: p.pctByHour,
+        lineStyle: { color: '#8C959F', width: 1.5 },
+        itemStyle: { color: '#8C959F' },
+        symbol: 'none',
+        markPoint: {
+          symbol: 'circle',
+          symbolSize: 8,
+          itemStyle: { color: '#1B6CA8', borderColor: '#ffffff', borderWidth: 1 },
+          data: [{ coord: [p.peakJam, p.peakPct], value: `Puncak ${String(p.peakJam).padStart(2, '0')}.00 · ${p.peakPct}%` }],
+          label: { show: true, position: 'top', formatter: (mp) => mp.value, fontSize: 10, color: '#1B6CA8', fontWeight: 600 },
+        },
+        markArea: {
+          silent: true,
+          itemStyle: { color: 'rgba(140,149,159,0.08)' },
+          data: [[{ xAxis: '22:00' }, { xAxis: '23:00' }]],
+        },
+      };
     });
-  });
-  const option = useMemo(() => ({
-    tooltip: {
-      position: 'top',
-      formatter: (p) => `${yCats[p.data[1]]} · ${xCats[p.data[0]]}<br/>${p.data[2]}% transaksi profil ini (${p.data[3].toLocaleString('id-ID')} struk)`,
-    },
-    grid: { left: 120, right: 16, top: 16, bottom: 60, containLabel: true },
-    xAxis: { type: 'category', data: xCats, splitArea: { show: true }, axisLabel: { fontSize: 11, interval: 2 } },
-    yAxis: { type: 'category', data: yCats, splitArea: { show: true }, axisLabel: { fontSize: 11 } },
-    visualMap: {
-      min: 0,
-      max: Math.ceil(maxPct || 10),
-      calculable: false,
-      orient: 'horizontal',
-      left: 'center',
-      bottom: 0,
-      inRange: { color: ['#F1F5F9', '#9FB3C8', '#1B6CA8'] },
-      text: ['Ramai (%)', 'Sepi'],
-    },
-    series: [{
-      type: 'heatmap',
-      data,
-      label: { show: false },
-      emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(0,0,0,0.3)' } },
-    }],
-    textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
-  }), [data, maxPct, yCats, xCats]);
+    const grid = [];
+    const xAxis = [];
+    const yAxis = [];
+    for (let i = 0; i < n; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const gx = col * (100 / cols) + (col ? 6 : 0);
+      const gw = 100 / cols - 6;
+      const gy = row * (96 / rowsCount) + 4;
+      const gh = 96 / rowsCount - 4;
+      grid.push({ left: `${gx + 3}%`, width: `${gw}%`, top: `${gy}%`, height: `${gh}%`, containLabel: true });
+      const isBottom = row === rowsCount - 1;
+      xAxis.push({
+        gridIndex: i, type: 'category', data: xCats, boundaryGap: false,
+        axisLabel: { fontSize: 9, interval: 5, show: isBottom },
+        axisLine: { lineStyle: { color: '#CBD2D9' } },
+        axisTick: { show: false },
+        splitLine: { show: false },
+      });
+      yAxis.push({
+        gridIndex: i, type: 'value', min: 0, max: maxPct,
+        axisLabel: { fontSize: 9, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#EDF2F7' } },
+      });
+    }
+    return {
+      tooltip: {
+        trigger: 'axis',
+        formatter: (ps) => {
+          const p = peaks[ps[0]?.seriesIndex ?? 0];
+          if (!p) return '';
+          const h = ps[0].dataIndex;
+          return `${p.profil} · ${xCats[h]}<br/>${p.pctByHour[h]}% transaksi profil ini (${(p.rawByHour[h] || 0).toLocaleString('id-ID')} struk)`;
+        },
+      },
+      title: {
+        text: peaks.map((p) => p.profil).join('   '),
+        show: false,
+      },
+      grid,
+      xAxis,
+      yAxis,
+      series,
+      textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+    };
+  }, [peaks, maxPct]);
 
   return (
     <section className="chart-card span-7">
       <div className="chart-head">
-        <h2 className="chart-title">Jam ramai terbagi tiga gelombang per profil lokasi: <span className="kw-accent">12.00, 18.00, dan 20.00</span></h2>
+        <h2 className="chart-title">
+          Jam ramai terbagi tiga gelombang per profil: <span className="kw-accent">Perkantoran 12.00, Kawasan &amp; Perumahan 18.00, Wisata &amp; Kampus 20.00</span>
+        </h2>
       </div>
-      <EChartBox option={option} height={380} ariaLabel="Heatmap persentase transaksi per jam 0-23 vs 6 profil lokasi, dinormalisasi per profil" />
+      <div aria-label="Small multiples garis jam ramai per profil lokasi, titik biru menandai jam puncak tiap profil" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(peaks.length, 2)}, 1fr)`, gap: '8px 12px', marginBottom: 4 }}>
+        {peaks.map((p) => (
+          <div key={p.profil} style={{ fontSize: 12, color: 'var(--color-text)', fontWeight: 600 }}>
+            {p.profil}
+            <span style={{ marginLeft: 6, color: '#1B6CA8', fontWeight: 700 }}>Puncak {String(p.peakJam).padStart(2, '0')}.00 · {p.peakPct}%</span>
+          </div>
+        ))}
+      </div>
+      <EChartBox option={option} height={420} ariaLabel="Small multiples garis jam ramai per profil lokasi, titik biru menandai jam puncak tiap profil" />
     </section>
   );
 }

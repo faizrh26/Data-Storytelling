@@ -10,22 +10,28 @@ export default function ActionStrip() {
       <h2>Prioritas Operasional 2013</h2>
       <div className="cta-grid">
         <div className="cta-card">
-          <strong>1. Ekspansi luar Jawa, fokus Kalimantan</strong>
-          <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--color-muted)' }}>
-            Kalimantan mencatat omzet per cabang tertinggi (Rp 5,46 M pada 2012), di atas Jawa (Rp 4,22 M). Alokasikan pembukaan toko baru ke kota komoditas di Kalimantan sambil mengevaluasi produktivitas gerai Sulawesi (Rp 3,12 M) dan NTT (Rp 3,05 M).
-          </p>
+          <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-accent)' }}>Rp 5,46 M/cabang</div>
+          <strong style={{ display: 'block', marginTop: 4, fontSize: 14 }}>Prioritaskan gerai baru di Kalimantan</strong>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--color-text)', lineHeight: 1.5 }}>
+            <li>Alokasikan pembukaan toko ke kota komoditas, di atas Jawa (Rp 4,22 M).</li>
+            <li>Evaluasi gerai Sulawesi (Rp 3,12 M) dan NTT (Rp 3,05 M) sebelum tambah unit.</li>
+          </ul>
         </div>
         <div className="cta-card">
-          <strong>2. Jadwal kasir per profil dan shift malam</strong>
-          <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--color-muted)' }}>
-            Sesuaikan puncak kasir dengan jam ramai masing-masing lokasi: pukul 12.00 di perkantoran, 18.00 di perumahan, dan 20.00 di area wisata. Di gerai 24 jam, {pct}% transaksi berlangsung pukul 22.00 hingga 06.00 sehingga shift malam perlu dipertahankan.
-          </p>
+          <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-accent)' }}>12.00 · 18.00 · 20.00</div>
+          <strong style={{ display: 'block', marginTop: 4, fontSize: 14 }}>Atur shift kasir mengikuti tiga jam puncak</strong>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--color-text)', lineHeight: 1.5 }}>
+            <li>Tambah kasir Perkantoran pukul 12.00, Perumahan &amp; Kawasan pukul 18.00, Wisata pukul 20.00.</li>
+            <li>Pertahankan shift malam di gerai 24 jam ({pct}% transaksi pukul 22.00-06.00).</li>
+          </ul>
         </div>
         <div className="cta-card">
-          <strong>3. Bauran margin dan stok musiman</strong>
-          <p style={{ margin: '8px 0 0', fontSize: 13, color: 'var(--color-muted)' }}>
-            Tempatkan Makanan Ringan (margin 24,0%) di dekat lorong Bahan Pokok &amp; Masak (margin 10,3%) untuk menaikkan laba per keranjang. Tambah stok Kurma, Sirup, dan Alat Tulis 6 minggu sebelum puncak Juni sampai Agustus, serta fokuskan promosi pada tanggal 25-28 dan akhir pekan.
-          </p>
+          <div style={{ fontSize: 20, fontWeight: 700, color: 'var(--color-accent)' }}>Indeks 247 · Juli-Agustus</div>
+          <strong style={{ display: 'block', marginTop: 4, fontSize: 14 }}>Naikkan margin keranjang dan stok Juli-Agustus</strong>
+          <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 14, color: 'var(--color-text)', lineHeight: 1.5 }}>
+            <li>Tempatkan Makanan Ringan (24,0%) di dekat Bahan Pokok &amp; Masak (10,3%).</li>
+            <li>Tambah stok Kurma, Sirup, dan Alat Tulis mulai pertengahan Mei.</li>
+          </ul>
         </div>
       </div>
     </section>

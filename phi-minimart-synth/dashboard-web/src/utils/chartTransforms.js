@@ -115,6 +115,37 @@ export function normalizeHourlyHeatmap(rows, filter) {
   return { cells, totalByProfil };
 }
 
+// Puncak per profil lokasi (jam terbesar). Mengembalikan array sesuai urutan PROFILES.
+export function computeProfilePeaks(rows, filter, profiles) {
+  const { cells } = normalizeHourlyHeatmap(rows, filter);
+  const byProfil = {};
+  for (const c of cells) {
+    if (!byProfil[c.profil]) byProfil[c.profil] = [];
+    byProfil[c.profil].push(c);
+  }
+  return profiles
+    .filter((p) => byProfil[p]?.length)
+    .map((p) => {
+      const arr = byProfil[p];
+      // Tie-break: pct sama (mis. Kawasan industri 17 vs 18 sama-sama 9.9%) diputus jumlah struk mentah tertinggi
+      const peak = arr.reduce((best, c) => (c.pct > best.pct || (c.pct === best.pct && c.raw > best.raw) ? c : best), arr[0]);
+      return {
+        profil: p,
+        pctByHour: Array.from({ length: 24 }, (_, h) => {
+          const c = arr.find((x) => x.jam === h);
+          return c ? c.pct : 0;
+        }),
+        rawByHour: Array.from({ length: 24 }, (_, h) => {
+          const c = arr.find((x) => x.jam === h);
+          return c ? c.raw : 0;
+        }),
+        peakJam: peak.jam,
+        peakPct: peak.pct,
+        peakRaw: peak.raw,
+      };
+    });
+}
+
 export function aggregateCalendarCycle(data, filter) {
   const f = (r) =>
     (filter.wilayah === 'all' || !filter.wilayah || r.wilayah === filter.wilayah) &&

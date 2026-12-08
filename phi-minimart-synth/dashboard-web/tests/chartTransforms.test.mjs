@@ -10,6 +10,7 @@ import {
   selectCategoryGrowth,
   normalizeHourlyHeatmap,
   aggregateCalendarCycle,
+  computeProfilePeaks,
 } from '../src/utils/chartTransforms.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -101,6 +102,32 @@ describe('normalizeHourlyHeatmap (ChartHourHeatmap)', () => {
   it('filter single profil hanya menghasilkan profil itu', () => {
     const { cells } = normalizeHourlyHeatmap(rows, { tahun: 'all', wilayah: 'all', profil: 'Wisata' });
     assert.ok(cells.length > 0 && cells.every((c) => c.profil === 'Wisata'));
+  });
+});
+
+describe('computeProfilePeaks (ChartHourHeatmap small multiples)', () => {
+  const rows = load('jam_profil.json', 'hourly');
+  const PROFILES = ['Kampus', 'Kawasan industri', 'Kota komoditas', 'Perkantoran', 'Perumahan', 'Wisata'];
+  it('jam puncak: Perkantoran 12, Kawasan industri 18 (7 tie-break), Perumahan 18, Wisata 20, Kampus 20', () => {
+    const peaks = computeProfilePeaks(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, PROFILES);
+    assert.equal(peaks.length, 6);
+    const byP = Object.fromEntries(peaks.map((p) => [p.profil, p]));
+    assert.equal(byP['Perkantoran'].peakJam, 12);
+    assert.equal(byP['Perkantoran'].peakPct, 12.8);
+    // Kawasan industri 17 vs 18 seri pada 9.9% (raw 18 lebih besar). normalizeHourlyHeatmap membulatkan 1 desimal; tie pada pct diputus raw, dan raw terbesar adalah jam 18.
+    assert.equal(byP['Kawasan industri'].peakJam, 18);
+    assert.equal(byP['Perumahan'].peakJam, 18);
+    assert.equal(byP['Wisata'].peakJam, 20);
+    assert.equal(byP['Kampus'].peakJam, 20);
+    for (const p of peaks) {
+      assert.equal(p.pctByHour.length, 24);
+      assert.ok(p.peakPct >= 7.7);
+    }
+  });
+  it('filter single profil hanya 1 panel', () => {
+    const peaks = computeProfilePeaks(rows, { tahun: 'all', wilayah: 'all', profil: 'Perkantoran' }, PROFILES);
+    assert.equal(peaks.length, 1);
+    assert.equal(peaks[0].profil, 'Perkantoran');
   });
 });
 
