@@ -163,5 +163,21 @@ export function aggregateCalendarCycle(data, filter) {
   const domVals = Array.from({ length: 31 }, (_, i) => +((domDaily[i + 1] || 0)).toFixed(1));
   const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
   const dowVals = DOW_ORDER.map((d) => +((dowDaily[d] || 0)).toFixed(1));
-  return { domDaily, dowDaily, domVals, dowVals };
+  // Statistik kesimpulan untuk judul yang akurat terhadap data (bukan klaim manual)
+  const peakDom = domVals.indexOf(Math.max(...domVals)) + 1;
+  const peakDowIdx = dowVals.indexOf(Math.max(...dowVals));
+  const DOW_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+  const weekendVals = [dowVals[5], dowVals[6]];
+  const weekdayAvg = (dowVals[0] + dowVals[1] + dowVals[2] + dowVals[3] + dowVals[4]) / 5;
+  const weekendAvg = (weekendVals[0] + weekendVals[1]) / 2;
+  return {
+    domDaily,
+    dowDaily,
+    domVals,
+    dowVals,
+    peakDom,
+    peakDow: DOW_NAMES[peakDowIdx],
+    weekendDelta: weekdayAvg ? +(((weekendAvg - weekdayAvg) / weekdayAvg) * 100).toFixed(1) : 0,
+    saturdayDelta: weekdayAvg ? +(((dowVals[5] - weekdayAvg) / weekdayAvg) * 100).toFixed(1) : 0,
+  };
 }

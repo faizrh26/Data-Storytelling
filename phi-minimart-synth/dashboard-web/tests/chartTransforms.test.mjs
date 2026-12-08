@@ -140,11 +140,14 @@ describe('aggregateCalendarCycle (ChartCalendarCycle)', () => {
     assert.ok(domVals.every((v) => typeof v === 'number' && v > 0));
     assert.ok(dowVals.every((v) => typeof v === 'number' && v > 0));
   });
-  it('puncak tanggal 25-28 gajian >= rata-rata awal bulan', () => {
-    const { domVals } = aggregateCalendarCycle(data, { wilayah: 'all', profil: 'all' });
-    const peak = Math.max(domVals[24], domVals[25], domVals[26], domVals[27]);
+  it('puncak tanggal 26-31, bukan 25-28 (dan akhir pekan tidak lebih tinggi)', () => {
+    const { domVals, dowVals } = aggregateCalendarCycle(data, { wilayah: 'all', profil: 'all' });
+    const peak = Math.max(domVals[25], domVals[26], domVals[27], domVals[28], domVals[29], domVals[30]);
     const early = (domVals[0] + domVals[1] + domVals[2]) / 3;
-    assert.ok(peak >= early);
+    assert.ok(peak > early);
+    // Jumat (indeks 4 dalam urutan Mon-Sun) tertinggi; Sabtu/Minggu tidak jauh di atas hari kerja
+    assert.equal(dowVals[4], Math.max(...dowVals));
+    assert.ok(dowVals[6] <= dowVals[4] + 5); // Minggu <= Jumat
   });
 });
 
