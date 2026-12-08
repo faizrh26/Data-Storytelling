@@ -1,0 +1,136 @@
+// Chart transforms murni untuk pengujian otomatis (tanpa React/ECharts).
+// Semua fungsi menerima baris JSON mentah + filter global { tahun, wilayah, profil }.
+
+function matchesFilter(r, filter) {
+  if (filter.tahun !== 'all' && filter.tahun !== undefined && filter.tahun !== null) {
+    if (r.tahun !== Number(filter.tahun)) return false;
+  }
+  if (filter.wilayah !== 'all' && filter.wilayah && r.wilayah !== filter.wilayah) return false;
+  if (filter.profil !== 'all' && filter.profil && r.profil_lokasi !== filter.profil) return false;
+  return true;
+}
+
+export function computeYoyLabel(rows, filter) {
+  const f = {
+    ...(filter.wilayah !== 'all' && filter.wilayah ? { wilayah: filter.wilayah } : {}),
+    ...(filter.profil !== 'all' && filter.profil ? { profil_lokasi: filter.profil } : {}),
+  };
+  const per = {};
+  for (const r of rows) {
+    if (f.wilayah && r.wilayah !== f.wilayah) continue;
+    if (f.profil_lokasi && r.profil_lokasi !== f.profil_lokasi) continue;
+    per[r.tahun] = (per[r.tahun] || 0) + r.omzet;
+  }
+  const years = Object.keys(per).map(Number).sort((a, b) => a - b);
+  if (filter.tahun !== 'all' && filter.tahun !== undefined) {
+    const t = Number(filter.tahun);
+    const prev = per[t - 1];
+    if (prev) return `${((per[t] - prev) / prev * 100).toFixed(1)}% YoY`;
+    return years.length > 1
+      ? `${(per[years[years.length - 1]] / per[years[0]]).toFixed(2)}x (${years[0]}-${years[years.length - 1]})`
+      : '';
+  }
+  return years.length > 1
+    ? `${(per[years[years.length - 1]] / per[years[0]]).toFixed(2)}x (${years[0]}-${years[years.length - 1]})`
+    : '';
+}
+
+export function aggregateRegionProductivity(rows, filter) {
+  const filtered = rows.filter((r) => matchesFilter(r, filter));
+  if (!filtered.length) return { arr: [], latestYear: null };
+  const latestYear = Math.max(...filtered.map((r) => r.tahun));
+  const byW = {};
+  for (const r of filtered) {
+    if (!byW[r.wilayah]) byW[r.wilayah] = { totalOmzet: 0, totalBranchYears: 0, cabangTerakhir: 0 };
+    byW[r.wilayah].totalOmzet += r.omzet;
+    byW[r.wilayah].totalBranchYears += r.jumlah_cabang;
+    if (r.tahun === latestYear) byW[r.wilayah].cabangTerakhir += r.jumlah_cabang;
+  }
+  const arr = Object.entries(byW)
+    .map(([wilayah, v]) => ({
+      wilayah,
+      totalOmzet: v.totalOmzet,
+      omzet_M: +(v.totalOmzet / 1e9).toFixed(2),
+      cabang: v.cabangTerakhir,
+      totalBranchYears: v.totalBranchYears,
+      omzet_per_cabang_M: v.totalBranchYears ? +(v.totalOmzet / v.totalBranchYears / 1e9).toFixed(2) : 0,
+      latestYear,
+    }))
+    .sort((a, b) => b.omzet_per_cabang_M - a.omzet_per_cabang_M);
+  return { arr, latestYear };
+}
+
+export function aggregateDepartmentMargin(rows, filter) {
+  const filtered = rows.filter((r) => matchesFilter(r, filter));
+  const byDep = {};
+  for (const r of filtered) {
+    if (!byDep[r.nama_departemen]) byDep[r.nama_departemen] = { omzet: 0, laba: 0, unit: 0 };
+    byDep[r.nama_departemen].omzet += r.omzet;
+    byDep[r.nama_departemen].laba += r.laba;
+    byDep[r.nama_departemen].unit += r.unit;
+  }
+  return Object.entries(byDep).map(([name, v]) => ({
+    name,
+    omzet: v.omzet,
+    omzetM: +(v.omzet / 1e9).toFixed(2),
+    margin: v.omzet ? +(v.laba / v.omzet * 100).toFixed(1) : 0,
+    unit: v.unit,
+  }));
+}
+
+export function selectCategoryGrowth(rows) {
+  const old = rows.filter((r) => r.mode === 'old12');
+  const all = rows.filter((r) => r.mode === 'all');
+  const byRatio = (arr) => [...arr].sort((a, b) => b.rasio_unit - a.rasio_unit);
+  const topOld = byRatio(old).slice(0, 5);
+  const bottomOld = byRatio(old).slice(-5).reverse();
+  const display = [...topOld, ...bottomOld];
+  const allMap = Object.fromEntries(all.map((r) => [r.nama_kategori, r]));
+  const sorted = [...display].sort((a, b) => b.rasio_unit - a.rasio_unit);
+  return sorted.map((r, idx, arrAll) => ({
+    nama_kategori: r.nama_kategori,
+    rasio_unit: r.rasio_unit,
+    rasio_omzet: r.rasio_omzet,
+    unit_08: r.unit_08,
+    unit_12: r.unit_12,
+    rasio_all: allMap[r.nama_kategori]?.rasio_unit ?? null,
+    band: idx < 3 ? 'top' : idx >= arrAll.length - 3 ? 'bottom' : 'mid',
+  }));
+}
+
+export function normalizeHourlyHeatmap(rows, filter) {
+  const filtered = rows.filter((r) => matchesFilter(r, filter));
+  const byKey = {};
+  const totalByProfil = {};
+  for (const r of filtered) {
+    const key = `${r.profil_lokasi}|${r.jam}`;
+    byKey[key] = (byKey[key] || 0) + r.struk_cnt;
+    totalByProfil[r.profil_lokasi] = (totalByProfil[r.profil_lokasi] || 0) + r.struk_cnt;
+  }
+  const cells = Object.entries(byKey).map(([key, raw]) => {
+    const [profil, jam] = key.split('|');
+    const total = totalByProfil[profil] || 0;
+    return { profil, jam: Number(jam), raw, pct: total > 0 ? +((raw / total) * 100).toFixed(1) : 0 };
+  });
+  return { cells, totalByProfil };
+}
+
+export function aggregateCalendarCycle(data, filter) {
+  const f = (r) =>
+    (filter.wilayah === 'all' || !filter.wilayah || r.wilayah === filter.wilayah) &&
+    (filter.profil === 'all' || !filter.profil || r.profil_lokasi === filter.profil);
+  const domDaily = {};
+  for (const r of data.by_day_of_month.filter(f)) {
+    const daily = r.n_hari > 0 ? r.total_omzet / r.n_hari / 1e6 : 0;
+    domDaily[r.tgl_ke] = (domDaily[r.tgl_ke] || 0) + daily;
+  }
+  const dowDaily = {};
+  for (const r of data.by_day_of_week.filter(f)) {
+    const daily = r.n_hari > 0 ? r.total_omzet / r.n_hari / 1e6 : 0;
+    dowDaily[r.hari_semingu] = (dowDaily[r.hari_semingu] || 0) + daily;
+  }
+  const domVals = Array.from({ length: 31 }, (_, i) => +((domDaily[i + 1] || 0)).toFixed(1));
+  const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const dowVals = DOW_ORDER.map((d) => +((dowDaily[d] || 0)).toFixed(1));
+  return { domDaily, dowDaily, domVals, dowVals };
+}

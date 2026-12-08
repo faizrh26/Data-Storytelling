@@ -2,77 +2,75 @@ import React, { useMemo } from 'react';
 import ev from '../../data/event_musiman.json';
 import EChartBox from '../EChartBox';
 
-const COLORS = { Lebaran: '#1B6CA8', Natal: '#D95F02', Nyepi: '#8C959F', 'Tahun Baru': '#2E7D32' };
+const STYLES = {
+  Lebaran: { color: '#1B6CA8', width: 2.5, type: 'solid' },
+  Natal: { color: '#D95F02', width: 2.5, type: 'solid' },
+  Nyepi: { color: '#8C959F', width: 1.5, type: 'solid' },
+  'Tahun Baru': { color: '#B0B8C1', width: 1.5, type: 'dashed' },
+};
 
 export default function ChartHolidayCurves() {
-  const option = useMemo(() => {
-    const holidays = ev.holidays || [];
-    const series = holidays.map((h) => ({
+  const holidays = ev.holidays || [];
+  const xCats = (holidays[0]?.h_offset || Array.from({ length: 22 }, (_, i) => i - 14)).map(
+    (v) => (v === 0 ? 'H' : v > 0 ? `H+${v}` : `H${v}`)
+  );
+  const series = holidays.map((h, idx) => {
+    const st = STYLES[h.event] || { color: '#8C959F', width: 1.5, type: 'solid' };
+    return {
       name: h.event,
       type: 'line',
       smooth: true,
       symbol: 'circle',
       symbolSize: 3,
+      endLabel: { show: true, formatter: '{a}', fontSize: 11 },
       data: h.kurva.map((v) => (v == null ? null : v)),
-      lineStyle: { color: COLORS[h.event] || '#8C959F', width: 2 },
-      itemStyle: { color: COLORS[h.event] || '#8C959F' },
-    }));
-    const xAxis = holidays[0]?.h_offset || Array.from({ length: 22 }, (_, i) => i - 14);
-    return {
-      tooltip: { trigger: 'axis', formatter: (ps) => `${ps[0].axisValue}<br/>` + ps.map(p => `${p.marker} ${p.seriesName}: ${p.value ?? '—'}`).join('<br/>') },
-      legend: { top: 0, left: 'center' },
-      grid: { left: 52, right: 16, top: 36, bottom: 44 },
+      lineStyle: { color: st.color, width: st.width, type: st.type },
+      itemStyle: { color: st.color },
+      ...(idx === 0
+        ? {
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              data: [
+                { yAxis: 100, lineStyle: { color: '#8C959F', type: 'dashed', width: 1 }, label: { formatter: 'Baseline 100', position: 'insideEndTop', color: '#616E7C', fontSize: 10 } },
+                { xAxis: 'H', lineStyle: { color: '#D95F02', type: 'solid', width: 1.5 }, label: { formatter: 'Hari H', position: 'insideEndTop', color: '#D95F02', fontSize: 11 } },
+              ],
+            },
+          }
+        : {}),
+    };
+  });
+
+  const option = useMemo(
+    () => ({
+      tooltip: {
+        trigger: 'axis',
+        formatter: (ps) => `${ps[0].axisValue}<br/>` + ps.map((p) => `${p.marker} ${p.seriesName}: ${p.value ?? '-'}`).join('<br/>'),
+      },
+      grid: { left: 52, right: 86, top: 20, bottom: 36 },
       xAxis: {
-        type: 'category',
-        data: xAxis,
-        name: 'hari relatif (H)',
-        axisLabel: { fontSize: 10, formatter: (v) => (v === 0 ? 'H' : `H${v > 0 ? '+' : ''}${v}`) },
-        splitLine: { show: false },
+        type: 'category', data: xCats,
+        name: 'hari relatif', nameLocation: 'middle', nameGap: 24,
+        axisLabel: { fontSize: 10 },
       },
       yAxis: {
-        type: 'value',
-        name: 'indeks (baseline 100)',
-        splitLine: { lineStyle: { color: '#E2E8F0' } },
+        type: 'value', name: 'indeks (baseline 100)', splitLine: { lineStyle: { color: '#E2E8F0' } },
       },
-      series: [
-        ...series,
-        {
-          name: 'baseline 100',
-          type: 'line',
-          silent: true,
-          symbol: 'none',
-          data: xAxis.map(() => 100),
-          lineStyle: { color: '#8C959F', type: 'dashed', width: 1 },
-          z: 0,
-        },
-        {
-          name: 'H=0',
-          type: 'line',
-          silent: true,
-          symbol: 'none',
-          data: xAxis.map((x) => (x === 0 ? 160 : null)),
-          lineStyle: { color: '#D95F02', type: 'solid', width: 1.5 },
-          z: 1,
-        },
-      ],
+      series,
       textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
-    };
-  }, []);
-
-  const peakText = useMemo(() => {
-    const hs = ev.holidays || [];
-    return hs.map((h) => {
-      let best = -1;
-      let bi = -1;
-      h.kurva.forEach((v, i) => { if (v != null && v > best) { best = v; bi = i; } });
-      return `${h.event} ${best}`;
-    }).join(' · ');
-  }, []);
+    }),
+    [xCats, series]
+  );
 
   return (
     <section className="chart-card span-7">
-      <h2 className="chart-title">Lonjakan pra-hari-raya: Lebaran &amp; Natal melonjak H-7 s.d. H-1, <span className="kw-negative">H=0</span> libur</h2>
-      <EChartBox option={option} height={360} ariaLabel="Garis indeks belanja H-14 sampai H+7 untuk empat hari raya" />
+      <div className="chart-head">
+        <h2 className="chart-title">
+          Belanja <span className="kw-accent">Lebaran</span> dan <span className="kw-negative">Natal</span> naik pada H-7 sampai H-1, lalu turun tajam pada Hari H
+        </h2>
+        <span className="scope-badge">Agregat nasional 2008-2012</span>
+      </div>
+      <EChartBox option={option} height={360} ariaLabel="Garis indeks belanja H-14 sampai H+7 untuk empat hari raya, tanpa hijau, dengan garis Baseline 100 dan garis vertikal Hari H" />
     </section>
   );
 }

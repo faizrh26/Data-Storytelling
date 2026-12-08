@@ -21,16 +21,16 @@ export function distinctCount(rows, key, filters = {}) {
   return set.size;
 }
 export function fmtM(v) {
-  if (v === null || v === undefined || isNaN(v)) return 'Rp —';
+  if (v === null || v === undefined || isNaN(v)) return 'Rp -';
   const m = v / 1e9;
   if (m >= 1000) return `Rp ${(m / 1000).toFixed(2)} T`;
   return `Rp ${m.toFixed(2)} M`;
 }
 export function fmtJuta(v) {
-  if (v === null || v === undefined || isNaN(v)) return '—';
+  if (v === null || v === undefined || isNaN(v)) return '-';
   return `${(v / 1e6).toFixed(2)} jt`;
 }
 export function fmtMiliarShort(v) {
-  if (v === null || v === undefined || isNaN(v)) return '—';
+  if (v === null || v === undefined || isNaN(v)) return '-';
   return `${(v / 1e6).toFixed(2)} M`;
 }
