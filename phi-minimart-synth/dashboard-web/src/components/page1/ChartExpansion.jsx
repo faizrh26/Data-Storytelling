@@ -3,6 +3,32 @@ import kpiData from '../../data/kpi_quarterly.json';
 import EChartBox from '../EChartBox';
 
 export default function ChartExpansion({ filter }) {
+  const share2012 = useMemo(() => {
+    let o = 0;
+    let n = 0;
+    for (const r of kpiData.rows) {
+      if (r.tahun !== 2012) continue;
+      if (filter.wilayah !== 'all' && r.wilayah !== filter.wilayah) continue;
+      if (filter.profil !== 'all' && r.profil_lokasi !== filter.profil) continue;
+      o += r.omzet;
+      if (!r.is_old12) n += r.omzet;
+    }
+    return o ? (n / o * 100).toFixed(1) : '-';
+  }, [filter]);
+
+  const shareTotal = useMemo(() => {
+    let o = 0;
+    let n = 0;
+    for (const r of kpiData.rows) {
+      if (filter.tahun !== 'all' && r.tahun !== Number(filter.tahun)) continue;
+      if (filter.wilayah !== 'all' && r.wilayah !== filter.wilayah) continue;
+      if (filter.profil !== 'all' && r.profil_lokasi !== filter.profil) continue;
+      o += r.omzet;
+      if (!r.is_old12) n += r.omzet;
+    }
+    return o ? (n / o * 100).toFixed(1) : '-';
+  }, [filter]);
+
   const option = useMemo(() => {
     const rows = kpiData.rows.filter(r =>
       (filter.tahun === 'all' || r.tahun === Number(filter.tahun)) &&
@@ -17,25 +43,57 @@ export default function ChartExpansion({ filter }) {
     });
     const lama = byQ(true);
     const baru = byQ(false);
+    const hasKrisis = quarterLabels.includes('2008-Q4') && quarterLabels.includes('2010-Q2');
     return {
       tooltip: { trigger: 'axis', axisPointer: { type: 'line' } },
       legend: { show: false },
-      grid: { left: 56, right: 16, top: 52, bottom: 28 },
-      xAxis: { type: 'category', data: quarterLabels, axisLabel: { rotate: 45, fontSize: 11 } },
+      grid: { left: 52, right: 116, top: 24, bottom: 28 },
+      xAxis: {
+        type: 'category', data: quarterLabels,
+        axisLabel: {
+          rotate: 0, fontSize: 11,
+          formatter: (v) => (quarterLabels.length <= 4 ? v : v.endsWith('Q1') ? v.slice(2).replace('-', ' ') : ''),
+        },
+      },
       yAxis: { type: 'value', axisLabel: { formatter: v => `${v} M` }, splitLine: { lineStyle: { color: '#E2E8F0' } } },
       series: [
-        { name: '12 cabang lama', type: 'line', smooth: true, data: lama, symbol: 'circle', symbolSize: 4,
-          itemStyle: { color: '#8C959F' }, lineStyle: { color: '#8C959F', width: 2 }, markArea: { silent: true, itemStyle: { color: 'rgba(140,149,159,0.12)' }, data: [[{ xAxis: '2008-Q4' }, { xAxis: '2010-Q2' }]] } },
-        { name: '18 cabang baru', type: 'line', smooth: true, data: baru, symbol: 'circle', symbolSize: 4,
-          itemStyle: { color: '#1B6CA8' }, lineStyle: { color: '#1B6CA8', width: 3 } },
+        {
+          name: '12 cabang lama', type: 'line', smooth: true, data: lama,
+          symbol: 'circle', symbolSize: 4,
+          itemStyle: { color: '#616E7C' }, lineStyle: { color: '#616E7C', width: 2 },
+          endLabel: { show: true, formatter: '{a}', fontSize: 11, fontWeight: 600, distance: 6 },
+          ...(hasKrisis
+            ? {
+                markArea: {
+                  silent: true,
+                  itemStyle: { color: 'rgba(140,149,159,0.12)' },
+                  data: [[{ xAxis: '2008-Q4' }, { xAxis: '2010-Q2' }]],
+                  label: { show: true, position: 'insideTop', formatter: 'Krisis 2008-2010', color: '#616E7C', fontSize: 11 },
+                },
+              }
+            : {}),
+        },
+        {
+          name: '18 cabang baru', type: 'line', smooth: true, data: baru,
+          symbol: 'circle', symbolSize: 4,
+          itemStyle: { color: '#1B6CA8' }, lineStyle: { color: '#1B6CA8', width: 3 },
+          endLabel: { show: true, formatter: '{a}', fontSize: 11, fontWeight: 600, distance: 6 },
+        },
       ],
       textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
     };
   }, [filter]);
+
   return (
     <section className="chart-card span-7">
-      <h2 className="chart-title">Ekspansi <span className="kw-accent">18 cabang baru</span> menyumbang porsi terbesar omzet 2012, melampaui 12 toko lama</h2>
-      <EChartBox option={option} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama (abu-abu) vs 18 cabang baru (biru)" />
+      <div className="chart-head">
+        <h2 className="chart-title">
+          {filter.tahun === 'all'
+            ? <>18 cabang baru menyumbang <span className="kw-accent">{share2012}%</span> omzet 2012, melampaui 12 toko lama</>
+            : <>18 cabang baru menyumbang <span className="kw-accent">{shareTotal}%</span> omzet pada filter terpilih</>}
+        </h2>
+      </div>
+      <EChartBox option={option} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>
   );
 }
