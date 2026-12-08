@@ -1,6 +1,6 @@
-# PHI Minimart — jangan commit data besar hasil generator
-output/
-data/
+# PHI Minimart — jangan commit data besar hasil generator (scoped agar tidak kena src/data/)
+phi-minimart-synth/output/
+phi-minimart-synth/data/
 *.parquet
 *.csv
 !events_ground_truth.csv
