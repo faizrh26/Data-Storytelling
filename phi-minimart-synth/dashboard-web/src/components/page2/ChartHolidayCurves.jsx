@@ -33,7 +33,7 @@ export default function ChartHolidayCurves() {
               symbol: 'none',
               data: [
                 { yAxis: 100, lineStyle: { color: '#8C959F', type: 'dashed', width: 1 }, label: { formatter: 'Baseline 100', position: 'insideEndTop', color: '#616E7C', fontSize: 10 } },
-                { xAxis: 'H', lineStyle: { color: '#D95F02', type: 'solid', width: 1.5 }, label: { formatter: 'Hari H', position: 'insideEndTop', color: '#D95F02', fontSize: 11 } },
+                { xAxis: 'H', lineStyle: { color: '#1F2933', type: 'dashed', width: 2 }, label: { formatter: 'Hari H', position: 'insideEndTop', color: '#1F2933', fontSize: 11, fontWeight: 600 } },
               ],
             },
           }

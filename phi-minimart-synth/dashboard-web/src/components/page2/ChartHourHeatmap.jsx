@@ -44,14 +44,24 @@ export default function ChartHourHeatmap({ filter }) {
     const grid = [];
     const xAxis = [];
     const yAxis = [];
+    const subTitles = [];
     for (let i = 0; i < n; i++) {
       const col = i % cols;
       const row = Math.floor(i / cols);
       const gx = col * (100 / cols) + (col ? 6 : 0);
       const gw = 100 / cols - 6;
-      const gy = row * (96 / rowsCount) + 4;
-      const gh = 96 / rowsCount - 4;
+      const gy = row * (92 / rowsCount) + 8;
+      const gh = 92 / rowsCount - 4;
       grid.push({ left: `${gx + 3}%`, width: `${gw}%`, top: `${gy}%`, height: `${gh}%`, containLabel: true });
+      // Judul panel di dalam chart (di atas sumbu Y tiap sub-plot) supaya langsung terbaca
+      subTitles.push({
+        id: `panel-title-${i}`,
+        text: `${peaks[i].profil}: Puncak ${String(peaks[i].peakJam).padStart(2, '0')}.00 · ${peaks[i].peakPct}%`,
+        left: `${gx + 3 + gw / 2}%`,
+        top: `${gy - 2}%`,
+        textAlign: 'center',
+        textStyle: { fontSize: 11, fontWeight: 600, color: '#1F2933', fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+      });
       const isBottom = row === rowsCount - 1;
       xAxis.push({
         gridIndex: i, type: 'category', data: xCats, boundaryGap: false,
@@ -67,6 +77,7 @@ export default function ChartHourHeatmap({ filter }) {
       });
     }
     return {
+      animationDurationUpdate: 0,
       tooltip: {
         trigger: 'axis',
         formatter: (ps) => {
@@ -76,10 +87,7 @@ export default function ChartHourHeatmap({ filter }) {
           return `${p.profil} · ${xCats[h]}<br/>${p.pctByHour[h]}% transaksi profil ini (${(p.rawByHour[h] || 0).toLocaleString('id-ID')} struk)`;
         },
       },
-      title: {
-        text: peaks.map((p) => p.profil).join('   '),
-        show: false,
-      },
+      graphic: subTitles,
       grid,
       xAxis,
       yAxis,
@@ -95,15 +103,7 @@ export default function ChartHourHeatmap({ filter }) {
           Jam ramai terbagi tiga gelombang per profil: <span className="kw-accent">Perkantoran 12.00, Kawasan &amp; Perumahan 18.00, Wisata &amp; Kampus 20.00</span>
         </h2>
       </div>
-      <div aria-label="Small multiples garis jam ramai per profil lokasi, titik biru menandai jam puncak tiap profil" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(peaks.length, 2)}, 1fr)`, gap: '8px 12px', marginBottom: 4 }}>
-        {peaks.map((p) => (
-          <div key={p.profil} style={{ fontSize: 12, color: 'var(--color-text)', fontWeight: 600 }}>
-            {p.profil}
-            <span style={{ marginLeft: 6, color: '#1B6CA8', fontWeight: 700 }}>Puncak {String(p.peakJam).padStart(2, '0')}.00 · {p.peakPct}%</span>
-          </div>
-        ))}
-      </div>
-      <EChartBox option={option} height={420} ariaLabel="Small multiples garis jam ramai per profil lokasi, titik biru menandai jam puncak tiap profil" />
+      <EChartBox option={option} height={460} ariaLabel="Small multiples garis jam ramai per profil lokasi, judul di tiap panel menandai nama profil dan jam puncak" />
     </section>
   );
 }
