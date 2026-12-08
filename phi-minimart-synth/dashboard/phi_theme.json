@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/PowerBI-Developer-Samples/master/Report%20Theme%20Schema/theme.schema.json",
+  "name": "PHI Minimart 2008-2012",
+  "dataColors": ["#1B6CA8", "#8C959F", "#D95F02", "#616E7C", "#CBD2D9"],
+  "foreground": "#1F2933",
+  "background": "#FFFFFF"
+}

@@ -1,0 +1,31 @@
+tahun,event,mulai,selesai,cabang,kategori,jenis,pengali
+2008,ramadan,2008-09-01,2008-09-30,mayoritas-muslim,"KTG-005,KTG-015,KTG-009,KTG-019",musiman,1.05; sirup x1.8; kurma x5
+2008,lebaran,2008-09-17,2008-10-08,mayoritas-muslim,"KTG-009,KTG-011,KTG-015,KTG-014,KTG-005",musiman,1.3-1.6 (H-7..H-2); H=0 tutup
+2008,nyepi,2008-03-07,2008-03-07,Bali,-,tutup,0 (tutup); H-1=1.3
+2008,natal,2008-12-11,2008-12-25,Kupang/Manado,"KTG-012,KTG-011,KTG-015,KTG-014",musiman,1.4-1.6 (Kupang/Manado); H=0 tutup
+2008,tahun_baru,2008-12-26,2009-01-01,semua; Denpasar wisata 1.4x,"KTG-014,KTG-010,KTG-013,KTG-029",musiman,1.15; 1 Jan 0.5
+2009,ramadan,2009-08-22,2009-09-20,mayoritas-muslim,"KTG-005,KTG-015,KTG-009,KTG-019",musiman,1.05; sirup x1.8; kurma x5
+2009,lebaran,2009-09-06,2009-09-27,mayoritas-muslim,"KTG-009,KTG-011,KTG-015,KTG-014,KTG-005",musiman,1.3-1.6 (H-7..H-2); H=0 tutup
+2009,nyepi,2009-03-26,2009-03-26,Bali,-,tutup,0 (tutup); H-1=1.3
+2009,natal,2009-12-11,2009-12-25,Kupang/Manado,"KTG-012,KTG-011,KTG-015,KTG-014",musiman,1.4-1.6 (Kupang/Manado); H=0 tutup
+2009,tahun_baru,2009-12-26,2010-01-01,semua; Denpasar wisata 1.4x,"KTG-014,KTG-010,KTG-013,KTG-029",musiman,1.15; 1 Jan 0.5
+2010,ramadan,2010-08-11,2010-09-09,mayoritas-muslim,"KTG-005,KTG-015,KTG-009,KTG-019",musiman,1.05; sirup x1.8; kurma x5
+2010,lebaran,2010-08-27,2010-09-17,mayoritas-muslim,"KTG-009,KTG-011,KTG-015,KTG-014,KTG-005",musiman,1.3-1.6 (H-7..H-2); H=0 tutup
+2010,nyepi,2010-03-16,2010-03-16,Bali,-,tutup,0 (tutup); H-1=1.3
+2010,natal,2010-12-11,2010-12-25,Kupang/Manado,"KTG-012,KTG-011,KTG-015,KTG-014",musiman,1.4-1.6 (Kupang/Manado); H=0 tutup
+2010,tahun_baru,2010-12-26,2011-01-01,semua; Denpasar wisata 1.4x,"KTG-014,KTG-010,KTG-013,KTG-029",musiman,1.15; 1 Jan 0.5
+2011,ramadan,2011-08-01,2011-08-30,mayoritas-muslim,"KTG-005,KTG-015,KTG-009,KTG-019",musiman,1.05; sirup x1.8; kurma x5
+2011,lebaran,2011-08-17,2011-09-07,mayoritas-muslim,"KTG-009,KTG-011,KTG-015,KTG-014,KTG-005",musiman,1.3-1.6 (H-7..H-2); H=0 tutup
+2011,nyepi,2011-03-05,2011-03-05,Bali,-,tutup,0 (tutup); H-1=1.3
+2011,natal,2011-12-11,2011-12-25,Kupang/Manado,"KTG-012,KTG-011,KTG-015,KTG-014",musiman,1.4-1.6 (Kupang/Manado); H=0 tutup
+2011,tahun_baru,2011-12-26,2012-01-01,semua; Denpasar wisata 1.4x,"KTG-014,KTG-010,KTG-013,KTG-029",musiman,1.15; 1 Jan 0.5
+2012,ramadan,2012-07-21,2012-08-19,mayoritas-muslim,"KTG-005,KTG-015,KTG-009,KTG-019",musiman,1.05; sirup x1.8; kurma x5
+2012,lebaran,2012-08-05,2012-08-26,mayoritas-muslim,"KTG-009,KTG-011,KTG-015,KTG-014,KTG-005",musiman,1.3-1.6 (H-7..H-2); H=0 tutup
+2012,nyepi,2012-03-23,2012-03-23,Bali,-,tutup,0 (tutup); H-1=1.3
+2012,natal,2012-12-11,2012-12-25,Kupang/Manado,"KTG-012,KTG-011,KTG-015,KTG-014",musiman,1.4-1.6 (Kupang/Manado); H=0 tutup
+2012,tahun_baru,2012-12-26,2013-01-01,semua; Denpasar wisata 1.4x,"KTG-014,KTG-010,KTG-013,KTG-029",musiman,1.15; 1 Jan 0.5
+2008-2012,krisis-makro,2008-09-01,2010-12-31,semua (sensitivitas cabang),semua,makro,"M(d): 100 -> 84 (2010 Q1) -> 100 (2010 Q4) -> 124 (2012 Q4); sens tinggi 1.5x, rendah 0.5x"
+2008-2012,gajian,tiap bulan 25-3,tiap bulan 25-3,semua,semua,kalender,1.08 (25-3); 0.95 (15-24)
+2008-2012,tahun_ajaran_baru,tiap tahun 07-15,tiap tahun 07-15,semua,KTG-030,musiman,alat tulis x3
+2008-2012,musim_buah,11-02,11-02,semua,KTG-001 musiman,musiman,durian/rambutan/manggis x3 (mangg. 09-12)
+2008-2012,musim_hujan,11-03,11-03,semua,"KTG-028,KTG-027",musiman,obat masuk angin & anti nyamuk +40%

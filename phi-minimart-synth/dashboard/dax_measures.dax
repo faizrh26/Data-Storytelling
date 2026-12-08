@@ -1,0 +1,91 @@
+-- dax_measures.dax — PHI Minimart 2008-2012 (Star Schema Parquet, revisi audit konsultan)
+-- Nama tabel sesuai Power BI Desktop: [Fact_Penjualan 08-12], [Fact_Transaksi], [Cabang], [Barang], [Produk], [Karyawan]
+-- Prasyarat Power Query: Append 5 file fact_penjualan_<tahun>.parquet menjadi satu tabel [Fact_Penjualan 08-12]; cast Cabang[tgl_buka] -> Date; Mark Produk as Date Table; buat kolom TahunKuartal + TahunKuartalSort + tgl_ke.
+
+-- 1. Omzet (rupiah nominal)
+Omzet = SUM ( 'Fact_Penjualan 08-12'[subtotal] )
+
+-- 2. Laba Kotor (rupiah)
+Laba Kotor = SUMX ( 'Fact_Penjualan 08-12', ( 'Fact_Penjualan 08-12'[harga_satuan] - 'Fact_Penjualan 08-12'[modal_satuan] - 'Fact_Penjualan 08-12'[biaya_satuan] ) * 'Fact_Penjualan 08-12'[jumlah_pembelian] )
+
+-- 3. Margin % (dibagi agar formatter 0.0% dipakai)
+Margin % = DIVIDE ( [Laba Kotor], [Omzet] )
+
+-- 4. Jumlah Struk
+Jumlah Struk = DISTINCTCOUNT ( 'Fact_Transaksi'[no_struk] )
+
+-- 5. Rata-rata Belanja per Struk (average ticket)
+Rata-rata Belanja = DIVIDE ( [Omzet], [Jumlah Struk] )
+
+-- 6. Item per Struk
+Item per Struk = AVERAGE ( 'Fact_Transaksi'[jumlah_item] )
+
+-- 7. Total Unit Terjual (fisik)
+Total Unit = SUM ( 'Fact_Penjualan 08-12'[jumlah_pembelian] )
+
+-- 8. Omzet YoY %
+Omzet YoY % =
+VAR OmzetSekarang = [Omzet]
+VAR OmzetLalu = CALCULATE ( [Omzet], SAMEPERIODLASTYEAR ( Produk[tanggal] ) )
+RETURN
+    DIVIDE ( OmzetSekarang - OmzetLalu, OmzetLalu )
+
+-- 9. Omzet Same-Store Nominal
+Omzet Same-Store Nominal =
+CALCULATE (
+    [Omzet],
+    KEEPFILTERS ( Cabang[tgl_buka] = "2008-01-01" )
+)
+
+-- 10. Omzet Cabang Baru
+Omzet Cabang Baru = [Omzet] - [Omzet Same-Store Nominal]
+
+-- 11. Share Same-Store
+Share Same-Store = DIVIDE ( [Omzet Same-Store Nominal], [Omzet] )
+
+-- 12. Porsi Cabang Baru
+Porsi Cabang Baru = 1 - [Share Same-Store]
+
+-- 13. Omzet Same-Store Riil
+Omzet Same-Store Riil =
+CALCULATE (
+    SUMX (
+        'Fact_Penjualan 08-12',
+        'Fact_Penjualan 08-12'[jumlah_pembelian] * RELATED ( Barang[harga_dasar_2008] )
+    ),
+    KEEPFILTERS ( Cabang[tgl_buka] = "2008-01-01" )
+)
+
+-- 14. Omzet per Cabang
+Omzet per Cabang = DIVIDE ( [Omzet], DISTINCTCOUNT ( 'Fact_Penjualan 08-12'[kode_cabang] ) )
+
+-- 15. Proporsi Jam %
+Proporsi Jam % =
+DIVIDE (
+    [Jumlah Struk],
+    CALCULATE ( [Jumlah Struk], ALLSELECTED ( 'Fact_Transaksi'[jam] ) )
+)
+
+-- 16. Is Jam Puncak
+Is Jam Puncak =
+VAR StrukSaatIni = [Jumlah Struk]
+VAR StrukMaks = MAXX ( ALLSELECTED ( 'Fact_Transaksi'[jam] ), [Jumlah Struk] )
+RETURN
+    IF ( NOT ISBLANK ( StrukSaatIni ) && StrukSaatIni = StrukMaks, 1, 0 )
+
+-- 17. Judul Dinamis
+Judul Dinamis =
+VAR Thn = SELECTEDVALUE ( Produk[tahun] )
+VAR YoY = [Omzet YoY %]
+VAR Arah = IF ( YoY >= 0, "naik ", "turun " )
+RETURN
+    IF (
+        ISBLANK ( Thn ) || ISBLANK ( YoY ),
+        "Pertumbuhan Omzet PHI Minimart 2008-2012",
+        "Omzet " & Thn & " " & Arah & FORMAT ( ABS ( YoY ), "0.0%" ) & " YoY"
+    )
+
+-- Conditional formatting (highlight <=10% elemen):
+--  - Line chart jam (KF6): marker/series Is Jam Puncak = 1 -> #1B6CA8.
+--  - Scatter Departemen (KF4): sorot max 2 titik kontras saja: "Makanan Ringan" #1B6CA8 dan "Bahan Pokok & Masak" #D95F02.
+--  - Judul multi-warna via Text Box terpisah.

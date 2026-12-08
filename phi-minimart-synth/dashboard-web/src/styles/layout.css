@@ -1,0 +1,45 @@
+/* PHI Minimart Dashboard Web — layout.css (DASHBOARD_GUIDE.md: abu-abu + biru + oranye, Segoe UI) */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font); }
+.page { max-width: 1280px; margin: 0 auto; padding: var(--space-4) var(--space-3); }
+.topbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-start; justify-content: space-between; }
+.title { font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 var(--space-2); }
+.subtitle { font-size: 13px; color: var(--color-muted); margin: 0; max-width: 780px; }
+.tabs { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.tab { border: 1px solid var(--color-line); background: var(--color-surface); border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; color: var(--color-text); }
+.tab[aria-selected="true"] { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+.tab:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.filterbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; margin: var(--space-3) 0; padding: var(--space-3); background: var(--color-surface); border-radius: 12px; border: 1px solid var(--color-line); position: sticky; top: 0; z-index: 10; }
+.filterbar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--color-muted); }
+.filterbar select { min-width: 160px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--color-line); font-size: 13px; background: #fff; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.kpi-card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px; padding: var(--space-3); }
+.kpi-label { font-size: 12px; color: var(--color-muted); margin-bottom: 6px; }
+.kpi-value { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.kpi-sub { font-size: 12px; color: var(--color-muted); margin-top: 6px; }
+.kw-accent { color: var(--color-accent); font-weight: 700; }
+.kw-negative { color: var(--color-negative); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); }
+.span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-12 { grid-column: span 12; }
+.chart-card { background: #fff; border: 1px solid var(--color-line); border-radius: 12px; padding: var(--space-3); }
+.chart-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0 0 var(--space-2); }
+.cta-strip { margin-top: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 12px; padding: var(--space-4); }
+.cta-strip h2 { margin: 0 0 var(--space-3); font-size: 16px; }
+.cta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.cta-card { background: #fff; border: 1px solid var(--color-line); border-radius: 10px; padding: var(--space-3); }
+.footer-note { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-line); font-size: 11px; color: var(--color-muted); }
+.echart-box { width: 100%; height: 360px; }
+@media (max-width: 1024px) {
+  .span-6, .span-7, .span-5 { grid-column: span 12; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta-grid { grid-template-columns: 1fr; }
+  .echart-box { height: 320px; }
+}
+@media (max-width: 640px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+  .echart-box { height: 300px; }
+  .filterbar select { min-width: 0; flex: 1; }
+}

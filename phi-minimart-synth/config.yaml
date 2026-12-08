@@ -1,0 +1,191 @@
+# config.yaml — Semua parameter generator. Tidak ada angka ajaib di kode.
+seed: 42
+periode: { mulai: "2008-01-01", selesai: "2012-12-31" }
+dump_asli: "../phi_minimart_mysql_v0.1.sql.txt"
+
+skala:
+  kecil: { pengali: 0.25, desc: "~1,8 jt struk / ~5,3 jt baris" }
+  sedang: { pengali: 1.0, desc: "~7 jt struk / ~21 jt baris" }
+  besar: { pengali: 2.0, desc: "~14 jt struk / ~42 jt baris" }
+
+volume_dasar:
+  base_daily_rate_sedang: 180       # struk/hari/cabang kondisi normal 2008, sebelum makro/event
+  store_factor_min: 0.85
+  store_factor_max: 1.15
+  ramp_bulan: 6
+  ramp_awal: 0.6
+  rows_per_struk_mean: 3.0
+  rows_per_struk_max: 15
+
+harga_weight_exp: 2.0  # bias terbalik-harga pada bobot SKU agar indeks riil mengikuti kurva makro
+
+makro:
+  preset: krisis_panjang  # atau realistis
+  krisis_panjang: [100, 97, 92, 88, 86, 85, 84, 86, 91, 94, 100, 103, 106, 109, 112, 115, 118, 121, 122, 124]
+  realistis:       [100, 97, 92, 88, 86, 87, 90, 92, 95, 97, 100, 102, 105, 108, 111, 114, 117, 120, 122, 124]
+  sens_factor: { tinggi: 1.5, sedang: 1.0, rendah: 0.5 }
+  struk_share: 0.6
+  keranjang_share: 0.4
+
+wilayah_factor: { Jawa: 1.00, Bali: 1.05, Sulawesi: 1.07, Kalimantan: 1.08, NTT: 1.12 }
+
+departemen:
+  DEP-01: { nama: "Makanan Segar", margin: 0.20, biaya: 0.025 }
+  DEP-02: { nama: "Bahan Pokok & Masak", margin: 0.10, biaya: 0.015 }
+  DEP-03: { nama: "Makanan Ringan", margin: 0.25, biaya: 0.010 }
+  DEP-04: { nama: "Minuman", margin: 0.12, biaya: 0.010 }
+  DEP-05: { nama: "Susu & Bayi", margin: 0.12, biaya: 0.010 }
+  DEP-06: { nama: "Perawatan Pribadi", margin: 0.175, biaya: 0.015 }
+  DEP-07: { nama: "Kebutuhan Rumah Tangga", margin: 0.175, biaya: 0.015 }
+  DEP-08: { nama: "Kesehatan", margin: 0.175, biaya: 0.015 }
+  DEP-09: { nama: "Rokok", margin: 0.055, biaya: 0.010 }
+  DEP-10: { nama: "Umum", margin: 0.25, biaya: 0.010 }
+
+# margin per kategori dari PRD:
+#   Sembako, Rokok: 4-7% | Susu & Bayi, Minuman: 10-15% | Bahan Masak, Mi Instan: 8-12%
+#   Makanan Segar: 15-25% | Perawatan Pribadi, Rumah Tangga, Kesehatan: 15-20%
+#   Makanan Ringan, Kurma & Musiman, Umum: 20-30%
+margin_kategori:
+  KTG-005: 0.055
+  KTG-009: 0.25
+  KTG-029: 0.055
+  KTG-006: 0.10
+  KTG-007: 0.10
+  KTG-018: 0.12
+  KTG-019: 0.12
+  KTG-020: 0.15
+  KTG-013: 0.10
+  KTG-014: 0.12
+  KTG-015: 0.12
+  KTG-016: 0.12
+  KTG-017: 0.12
+
+kategori:
+  KTG-001: { nama: "Buah", departemen: "DEP-01" }
+  KTG-002: { nama: "Sayur", departemen: "DEP-01" }
+  KTG-003: { nama: "Telur & Protein Segar", departemen: "DEP-01" }
+  KTG-004: { nama: "Roti & Kue", departemen: "DEP-01" }
+  KTG-005: { nama: "Sembako", departemen: "DEP-02" }
+  KTG-006: { nama: "Bumbu & Bahan Masak", departemen: "DEP-02" }
+  KTG-007: { nama: "Mi & Makanan Instan", departemen: "DEP-02" }
+  KTG-008: { nama: "Makanan Kaleng & Olahan", departemen: "DEP-02" }
+  KTG-009: { nama: "Kurma & Makanan Musiman", departemen: "DEP-02" }
+  KTG-010: { nama: "Snack Gurih", departemen: "DEP-03" }
+  KTG-011: { nama: "Biskuit & Wafer", departemen: "DEP-03" }
+  KTG-012: { nama: "Cokelat & Permen", departemen: "DEP-03" }
+  KTG-013: { nama: "Air Minum Dalam Kemasan", departemen: "DEP-04" }
+  KTG-014: { nama: "Minuman Ringan", departemen: "DEP-04" }
+  KTG-015: { nama: "Sirup & Minuman Serbuk", departemen: "DEP-04" }
+  KTG-016: { nama: "Kopi & Teh", departemen: "DEP-04" }
+  KTG-017: { nama: "Minuman Kesehatan", departemen: "DEP-04" }
+  KTG-018: { nama: "Susu Cair", departemen: "DEP-05" }
+  KTG-019: { nama: "Susu Kental Manis & Bubuk", departemen: "DEP-05" }
+  KTG-020: { nama: "Bayi & Anak", departemen: "DEP-05" }
+  KTG-021: { nama: "Perawatan Mandi & Rambut", departemen: "DEP-06" }
+  KTG-022: { nama: "Perawatan Mulut", departemen: "DEP-06" }
+  KTG-023: { nama: "Kebersihan Wanita", departemen: "DEP-06" }
+  KTG-024: { nama: "Deterjen & Pencuci", departemen: "DEP-07" }
+  KTG-025: { nama: "Pembersih & Pengharum", departemen: "DEP-07" }
+  KTG-026: { nama: "Tisu & Kertas", departemen: "DEP-07" }
+  KTG-027: { nama: "Anti Nyamuk & Perlengkapan", departemen: "DEP-07" }
+  KTG-028: { nama: "Obat Bebas & Vitamin", departemen: "DEP-08" }
+  KTG-029: { nama: "Rokok", departemen: "DEP-09" }
+  KTG-030: { nama: "Alat Tulis & Perlengkapan Sekolah", departemen: "DEP-10" }
+
+# tren tahunan per kategori dan respons krisis (di titik terendah M_min)
+kategori_tren:
+  KTG-001: { tren: 0.01, respons_krisis: -0.20, catatan: "buah impor -30%, lokal stabil" }
+  KTG-002: { tren: 0.02, respons_krisis: 0.00 }
+  KTG-003: { tren: 0.03, respons_krisis: 0.05 }
+  KTG-004: { tren: 0.03, respons_krisis: -0.10 }
+  KTG-005: { tren: 0.06, respons_krisis: 0.08 }
+  KTG-006: { tren: 0.04, respons_krisis: 0.03 }
+  KTG-007: { tren: 0.04, respons_krisis: 0.12 }
+  KTG-008: { tren: 0.00, respons_krisis: -0.10 }
+  KTG-009: { tren: 0.20, respons_krisis: -0.10 }
+  KTG-010: { tren: -0.01, respons_krisis: -0.18 }
+  KTG-011: { tren: 0.03, respons_krisis: -0.10 }
+  KTG-012: { tren: 0.00, respons_krisis: -0.20 }
+  KTG-013: { tren: 0.06, respons_krisis: -0.03 }
+  KTG-014: { tren: -0.02, respons_krisis: -0.15 }
+  KTG-015: { tren: 0.08, respons_krisis: -0.05 }
+  KTG-016: { tren: 0.05, respons_krisis: 0.00 }
+  KTG-017: { tren: 0.18, mulai_2010: true, respons_krisis: -0.15 }
+  KTG-018: { tren: 0.07, respons_krisis: -0.08 }
+  KTG-019: { tren: 0.04, respons_krisis: -0.05 }
+  KTG-020: { tren: 0.02, respons_krisis: -0.12 }
+  KTG-021: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-022: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-023: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-024: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-025: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-026: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-027: { tren: 0.05, respons_krisis: -0.05 }
+  KTG-028: { tren: 0.04, respons_krisis: 0.00 }
+  KTG-029: { tren: 0.02, respons_krisis: -0.03 }
+  KTG-030: { tren: -0.05, respons_krisis: -0.10 }
+
+inflasi_tahunan:
+  "2008": 0.11
+  "2009": 0.03
+  "2010": 0.07
+  "2011": 0.04
+  "2012": 0.04
+
+rokok_enabled: true
+
+jam_operasional:
+  default: { buka: "07:00", tutup: "22:00" }
+  jam24: { buka: "00:00", tutup: "24:00" }
+
+# Profil jam (24 entri per kategori profil lokasi), dinormalisasi di kode
+profil_jam:
+  Perumahan: [0.005,0.005,0.005,0.005,0.008,0.012,0.02,0.04,0.05,0.035,0.03,0.045,0.055,0.045,0.04,0.055,0.07,0.085,0.095,0.07,0.055,0.04,0.02,0.01]
+  Perkantoran: [0.002,0.002,0.002,0.002,0.004,0.008,0.015,0.03,0.04,0.035,0.045,0.08,0.095,0.05,0.045,0.035,0.045,0.06,0.065,0.045,0.03,0.02,0.01,0.005]
+  Kampus: [0.01,0.01,0.01,0.008,0.01,0.02,0.03,0.045,0.04,0.035,0.035,0.045,0.055,0.045,0.04,0.05,0.045,0.055,0.055,0.07,0.085,0.07,0.05,0.02]
+  Wisata: [0.015,0.015,0.015,0.02,0.025,0.03,0.035,0.04,0.04,0.045,0.045,0.05,0.055,0.05,0.045,0.05,0.045,0.05,0.05,0.065,0.075,0.06,0.05,0.03]
+  Kawasan_industri: [0.01,0.01,0.01,0.01,0.015,0.02,0.025,0.04,0.05,0.04,0.04,0.05,0.05,0.04,0.04,0.05,0.06,0.075,0.08,0.06,0.05,0.03,0.015,0.005]
+  Kota_komoditas: [0.008,0.008,0.008,0.008,0.01,0.015,0.025,0.04,0.045,0.035,0.035,0.045,0.05,0.045,0.04,0.05,0.06,0.075,0.08,0.06,0.045,0.035,0.02,0.01]
+
+ramadan_hour_factor:
+  siang_kali: 0.70
+  ngabuburit_spike: 1.6      # 15:30-17:45
+  buka_sepi: 0.3              # 18:00-19:00
+  tarawih: 1.35               # 19:30-21:30
+  sahur_spike_24jam: 1.5      # 02:30-04:00
+
+trading_down:
+  eko_kali: 1.5
+  premium_kali: 0.65
+  krisis_batas_makro: 0.95
+
+market_basket:
+  mi_ke_telur: 0.35
+  kopi_ke_gula: 0.35
+  sirup_ke_gula_ramadan: 0.50
+  minuman_ringan_ke_snack_tahun_baru: 0.35
+  amdk_ke_snack: 0.20
+  prob_luar_periode: 0.10
+
+qty_per_baris:
+  default: [1, 2]
+  amdk: [1, 6]
+  mi_bungkus: [1, 6]
+  rokok: [1, 2]
+  sembako: [1, 1]
+  segar: [1, 3]
+
+event_kategory_pengali:
+  menjelang_ramadan: { KTG-005: 1.4, KTG-015: 1.8, KTG-009: 5.0, KTG-019: 1.4 }
+  lebaran: { KTG-009: 6.0, KTG-011: 4.0, KTG-015: 3.0, KTG-014: 2.0, KTG-005: 1.6 }
+  natal: { KTG-012: 3.0, KTG-011: 3.0, KTG-015: 1.5, KTG-014: 1.5 }
+  tahun_baru: { KTG-014: 1.4, KTG-010: 1.4, KTG-013: 1.3, KTG-029: 1.4 }
+  tahun_ajaran_baru: { KTG-030: 3.0 }
+  musim_hujan: { KTG-028: 1.4, KTG-027: 1.4 }
+  musim_buah: { KTG-001: 3.0 }
+
+output:
+  csv: true
+  sql: true
+  powerbi: true
+  fk_terpisah: true

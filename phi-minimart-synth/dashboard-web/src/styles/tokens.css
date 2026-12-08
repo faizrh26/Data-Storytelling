@@ -1,0 +1,17 @@
+:root {
+  --color-data: #8C959F;
+  --color-data-muted: #CBD2D9;
+  --color-accent: #1B6CA8;
+  --color-negative: #D95F02;
+  --color-text: #1F2933;
+  --color-muted: #616E7C;
+  --color-bg: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-line: #E2E8F0;
+  --font: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}

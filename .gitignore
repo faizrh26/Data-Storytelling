@@ -1,0 +1,19 @@
+# PHI Minimart — jangan commit data besar hasil generator
+output/
+data/
+*.parquet
+*.csv
+!events_ground_truth.csv
+*.npy
+*.npz
+*.pkl
+*.zip
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.DS_Store
+*.log
+*.env
+!*.env.example
+secrets/
