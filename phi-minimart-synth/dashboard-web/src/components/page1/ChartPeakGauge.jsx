@@ -36,8 +36,8 @@ export default function ChartPeakGauge({ filter }) {
       type: 'pie',
       startAngle: 180,
       endAngle: 360,
-      center: ['50%', '72%'],
-      radius: ['66%', '95%'],
+      center: ['50%', '68%'],
+      radius: ['64%', '92%'],
       padAngle: 4,
       clockwise: true,
       itemStyle: { borderRadius: 6 },
@@ -52,12 +52,12 @@ export default function ChartPeakGauge({ filter }) {
     graphic: [{
       type: 'text',
       left: 'center',
-      top: '48%',
+      top: '44%',
       style: { text: `${slot.share}%`, textAlign: 'center', fill: '#111827', font: '800 24px Plus Jakarta Sans, sans-serif', lineHeight: 28 },
     }, {
       type: 'text',
       left: 'center',
-      top: '60%',
+      top: '56%',
       style: { text: `${slot.strukLabel} transaksi · ${slot.label}`, textAlign: 'center', fill: '#6B7280', font: '600 11px Plus Jakarta Sans, sans-serif' },
     }],
     textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
@@ -67,27 +67,27 @@ export default function ChartPeakGauge({ filter }) {
     <section className="chart-card span-4 lg:col-span-4 flex flex-col min-h-0 h-full">
       <div className="chart-head">
         <h2 className="chart-title">Puncak Jam Belanja</h2>
-      </div>
-      <div className="flex flex-wrap gap-1.5 mb-2" role="group" aria-label="Pilih slot waktu">
-        {blocks.map((b, i) => {
-          const on = slotIdx === i;
-          return (
-            <button
-              key={b.label}
-              type="button"
-              onClick={() => setSlotIdx(i)}
-              aria-pressed={on}
-              className={`inline-flex items-center gap-1.5 min-h-7 px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border transition-colors ${on ? 'text-white border-transparent' : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'}`}
-              style={on ? { backgroundColor: b.color } : undefined}
-            >
-              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: on ? '#FFFFFF' : b.color }} />
-              {b.label}
-            </button>
-          );
-        })}
+        <div className="flex flex-wrap gap-1 justify-end shrink-0" role="group" aria-label="Pilih slot waktu">
+          {blocks.map((b, i) => {
+            const on = slotIdx === i;
+            return (
+              <button
+                key={b.label}
+                type="button"
+                onClick={() => setSlotIdx(i)}
+                aria-pressed={on}
+                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums border transition-colors ${on ? 'text-white border-transparent' : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'}`}
+                style={on ? { backgroundColor: b.color } : undefined}
+              >
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: on ? '#FFFFFF' : b.color }} />
+                {b.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <EChartBox option={option} fill ariaLabel={`Donut setengah lingkaran empat blok waktu, blok terpilih ${slot.label} sebesar ${slot.share}% atau ${sign}${slot.deltaVsAvg}% terhadap rata-rata 25%`} />
-      <div className="flex items-center justify-center gap-2 -mt-1">
+      <div className="flex items-center justify-center gap-2 mt-1 mb-3">
         <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums" style={{ backgroundColor: badgeBg, color: badgeFg }}>
           {sign}{slot.deltaVsAvg}% vs rata-rata {slot.baseline}%
         </span>

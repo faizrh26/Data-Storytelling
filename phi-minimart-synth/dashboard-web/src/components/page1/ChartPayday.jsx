@@ -58,7 +58,8 @@ export default function ChartPayday({ filter }) {
           data: [[{ xAxis: '26' }, { xAxis: '31' }]],
           label: {
             show: true,
-            position: 'insideTopLeft',
+            position: 'insideTop',
+            offset: [0, 28],
             formatter: `Gajian 26-31 (+${naikPct}%)`,
             color: '#2563EB',
             fontSize: 10,

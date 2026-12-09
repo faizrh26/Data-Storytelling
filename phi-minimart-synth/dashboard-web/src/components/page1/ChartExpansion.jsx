@@ -48,7 +48,7 @@ export default function ChartExpansion({ filter }) {
     return {
       tooltip: { ...bentoTooltip, trigger: 'axis' },
       legend: { show: false },
-      grid: { left: 52, right: 56, top: 24, bottom: 28 },
+      grid: { left: 52, right: 96, top: 24, bottom: 28 },
       xAxis: {
         type: 'category', data: quarterLabels,
         axisLabel: {

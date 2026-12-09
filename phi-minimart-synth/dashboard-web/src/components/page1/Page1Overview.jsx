@@ -27,31 +27,31 @@ export default function Page1Overview({ filter }) {
 
   return (
     <>
-        <div className="chart-card lg:col-span-3 py-3 px-4 flex flex-col justify-between">
-          <div className="kpi-label">Omzet Total</div>
-          <div className="kpi-value text-5xl font-extrabold tracking-tight leading-none text-gray-900">{fmtM(omzet)}</div>
-          <div className="mt-2">
+        <div className="chart-card lg:col-span-3 py-2.5 px-4 flex flex-col gap-1">
+          <div className="kpi-label mb-0!">Omzet Total</div>
+          <div className="kpi-value text-3xl xl:text-4xl font-extrabold tracking-tight leading-none text-gray-900">{fmtM(omzet)}</div>
+          <div className="mt-1.5">
             {yoy && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold tabular-nums">{yoy}</span>}
           </div>
         </div>
-        <div className="chart-card lg:col-span-3 py-3 px-4 flex flex-col justify-between">
-          <div className="kpi-label">Laba Kotor &amp; Margin</div>
-          <div className="kpi-value text-5xl font-extrabold tracking-tight leading-none text-gray-900">{fmtM(laba)}</div>
-          <div className="mt-2">
+        <div className="chart-card lg:col-span-3 py-2.5 px-4 flex flex-col gap-1">
+          <div className="kpi-label mb-0!">Laba Kotor &amp; Margin</div>
+          <div className="kpi-value text-3xl xl:text-4xl font-extrabold tracking-tight leading-none text-gray-900">{fmtM(laba)}</div>
+          <div className="mt-1.5">
             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold tabular-nums">Margin {margin}%</span>
           </div>
         </div>
-        <div className="chart-card lg:col-span-3 py-3 px-4 flex flex-col justify-between">
-          <div className="kpi-label">Total Transaksi</div>
-          <div className="kpi-value text-5xl font-extrabold tracking-tight leading-none text-gray-900">{fmtJuta(struk)}</div>
-          <div className="kpi-sub">Rata-rata {avgTicket ? `Rp ${Math.round(avgTicket).toLocaleString('id-ID')}` : '-'}/transaksi · {(struk ? (item / struk).toFixed(2).replace('.', ',') : '-')} item/transaksi</div>
+        <div className="chart-card lg:col-span-3 py-2.5 px-4 flex flex-col gap-1">
+          <div className="kpi-label mb-0!">Total Transaksi</div>
+          <div className="kpi-value text-3xl xl:text-4xl font-extrabold tracking-tight leading-none text-gray-900">{fmtJuta(struk)}</div>
+          <div className="kpi-sub mt-1.5!">Rata-rata {avgTicket ? `Rp ${Math.round(avgTicket).toLocaleString('id-ID')}` : '-'}/transaksi · {(struk ? (item / struk).toFixed(2).replace('.', ',') : '-')} item/transaksi</div>
         </div>
-        <div className="chart-card lg:col-span-3 py-3 px-4 flex flex-col justify-between">
-          <div className="kpi-label">Cabang Lama vs Baru</div>
-          <div className="kpi-value text-5xl font-extrabold tracking-tight leading-none text-gray-900">{shareBaru}%</div>
-          <div className="mt-2">
+        <div className="chart-card lg:col-span-3 py-2.5 px-4 flex flex-col gap-1">
+          <div className="kpi-label mb-0!">Cabang Lama vs Baru</div>
+          <div className="kpi-value text-3xl xl:text-4xl font-extrabold tracking-tight leading-none text-gray-900">{shareBaru}%</div>
+          <div className="mt-1.5">
             <span className="tabular-nums text-xs text-gray-600">12 Lama: {shareLama}% · 18 Baru: {shareBaru}%</span>
-            <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex mt-2">
+            <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden flex mt-1.5">
               <span style={{ width: `${lamaPct}%`, backgroundColor: '#7C3AED' }} />
               <span style={{ width: `${baruPct}%`, backgroundColor: '#2563EB' }} />
             </div>
