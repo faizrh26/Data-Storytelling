@@ -1,12 +1,13 @@
 import React, { useMemo } from 'react';
 import ev from '../../data/event_musiman.json';
 import EChartBox from '../EChartBox';
+import { bentoTooltip } from '../../lib/echartsTheme';
 
 const STYLES = {
-  Lebaran: { color: '#1B6CA8', width: 2.5, type: 'solid' },
-  Natal: { color: '#D95F02', width: 2.5, type: 'solid' },
-  Nyepi: { color: '#8C959F', width: 1.5, type: 'solid' },
-  'Tahun Baru': { color: '#B0B8C1', width: 1.5, type: 'dashed' },
+  Lebaran: { color: '#2563EB', width: 2.5, type: 'solid' },
+  Natal: { color: '#F59E0B', width: 2.5, type: 'solid' },
+  Nyepi: { color: '#D1D5DB', width: 1.5, type: 'solid' },
+  'Tahun Baru': { color: '#D1D5DB', width: 1.5, type: 'dashed' },
 };
 
 export default function ChartHolidayCurves() {
@@ -15,7 +16,7 @@ export default function ChartHolidayCurves() {
     (v) => (v === 0 ? 'H' : v > 0 ? `H+${v}` : `H${v}`)
   );
   const series = holidays.map((h, idx) => {
-    const st = STYLES[h.event] || { color: '#8C959F', width: 1.5, type: 'solid' };
+    const st = STYLES[h.event] || { color: '#D1D5DB', width: 1.5, type: 'solid' };
     return {
       name: h.event,
       type: 'line',
@@ -32,8 +33,8 @@ export default function ChartHolidayCurves() {
               silent: true,
               symbol: 'none',
               data: [
-                { yAxis: 100, lineStyle: { color: '#8C959F', type: 'dashed', width: 1 }, label: { formatter: 'Baseline 100', position: 'insideEndTop', color: '#616E7C', fontSize: 10 } },
-                { xAxis: 'H', lineStyle: { color: '#1F2933', type: 'dashed', width: 2 }, label: { formatter: 'Hari H', position: 'insideEndTop', color: '#1F2933', fontSize: 11, fontWeight: 600 } },
+                { yAxis: 100, lineStyle: { color: '#D1D5DB', type: 'dashed', width: 1 }, label: { formatter: 'Baseline 100', position: 'insideEndTop', color: '#6B7280', fontSize: 10 } },
+                { xAxis: 'H', lineStyle: { color: '#111827', type: 'dashed', width: 2 }, label: { formatter: 'Hari H', position: 'insideEndTop', color: '#111827', fontSize: 11, fontWeight: 600 } },
               ],
             },
           }
@@ -44,6 +45,7 @@ export default function ChartHolidayCurves() {
   const option = useMemo(
     () => ({
       tooltip: {
+        ...bentoTooltip,
         trigger: 'axis',
         formatter: (ps) => `${ps[0].axisValue}<br/>` + ps.map((p) => `${p.marker} ${p.seriesName}: ${p.value ?? '-'}`).join('<br/>'),
       },
@@ -51,19 +53,19 @@ export default function ChartHolidayCurves() {
       xAxis: {
         type: 'category', data: xCats,
         name: 'hari relatif', nameLocation: 'middle', nameGap: 24,
-        axisLabel: { fontSize: 10 },
+        axisLabel: { fontSize: 10, color: '#6B7280' },
       },
       yAxis: {
-        type: 'value', name: 'indeks (baseline 100)', splitLine: { lineStyle: { color: '#E2E8F0' } },
+        type: 'value', name: 'indeks (baseline 100)', splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
       },
       series,
-      textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+      textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
     }),
     [xCats, series]
   );
 
   return (
-    <section className="chart-card span-7">
+    <section className="chart-card span-7 lg:col-span-7">
       <div className="chart-head">
         <h2 className="chart-title">
           Belanja <span className="kw-accent">Lebaran</span> dan <span className="kw-negative">Natal</span> naik pada H-7 sampai H-1, lalu turun tajam pada Hari H

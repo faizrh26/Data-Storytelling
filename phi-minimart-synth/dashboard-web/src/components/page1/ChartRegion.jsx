@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import wp from '../../data/wilayah_profil.json';
 import EChartBox from '../EChartBox';
 import { aggregateRegionProductivity } from '../../utils/chartTransforms';
+import { bentoTooltip } from '../../lib/echartsTheme';
 
 export default function ChartRegion({ filter }) {
   const { arr, latestYear } = useMemo(
@@ -12,6 +13,7 @@ export default function ChartRegion({ filter }) {
   const option = useMemo(() => {
     return {
       tooltip: {
+        ...bentoTooltip,
         trigger: 'item',
         formatter: (p) => {
           const d = arr.find((a) => a.wilayah === p.name);
@@ -20,19 +22,19 @@ export default function ChartRegion({ filter }) {
         },
       },
       grid: { left: 110, right: 40, top: 24, bottom: 28 },
-      xAxis: { type: 'value', axisLabel: { formatter: '{value} M' }, splitLine: { lineStyle: { color: '#E2E8F0' } } },
-      yAxis: { type: 'category', data: arr.map((a) => a.wilayah), inverse: true, axisLabel: { fontSize: 12 } },
+      xAxis: { type: 'value', axisLabel: { formatter: '{value} M', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } } },
+      yAxis: { type: 'category', data: arr.map((a) => a.wilayah), inverse: true, axisLabel: { fontSize: 12, color: '#111827' } },
       series: [{
         type: 'bar', barWidth: 22,
-        data: arr.map((a) => ({ value: a.omzet_per_cabang_M, itemStyle: { color: a.wilayah === top?.wilayah ? '#1B6CA8' : '#8C959F' } })),
-        label: { show: true, position: 'right', formatter: '{c} M' },
+        data: arr.map((a) => ({ value: a.omzet_per_cabang_M, itemStyle: { color: a.wilayah === top?.wilayah ? '#2563EB' : '#BFDBFE', borderRadius: [0, 6, 6, 0] } })),
+        label: { show: true, position: 'right', formatter: '{c} M', color: '#111827', fontSize: 11 },
       }],
-      textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+      textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
     };
   }, [arr, latestYear, top]);
 
   return (
-    <section className="chart-card span-5">
+    <section className="chart-card span-5 lg:col-span-12">
       <div className="chart-head">
         <h2 className="chart-title">
           {top ? (

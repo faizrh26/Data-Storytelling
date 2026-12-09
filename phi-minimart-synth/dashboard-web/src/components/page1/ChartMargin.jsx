@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import dep from '../../data/departemen.json';
 import EChartBox from '../EChartBox';
 import { aggregateDepartmentMargin } from '../../utils/chartTransforms';
+import { bentoTooltip } from '../../lib/echartsTheme';
 
 const LABELLED = ['Makanan Ringan', 'Bahan Pokok & Masak', 'Makanan Segar'];
 
@@ -14,17 +15,18 @@ export default function ChartMargin({ filter }) {
 
   const option = useMemo(() => ({
     tooltip: {
+      ...bentoTooltip,
       trigger: 'item',
       formatter: (p) => `${p.data.name}<br/>Omzet Rp ${p.data.omzetM.toFixed(1)} M<br/>Margin ${p.data.margin}%<br/>Unit ${p.data.unit.toLocaleString('id-ID')}`,
     },
     grid: { left: 56, right: 16, top: 24, bottom: 36 },
     xAxis: {
       type: 'value', name: 'Omzet (M)', nameLocation: 'middle', nameGap: 26,
-      axisLabel: { formatter: '{value} M' }, splitLine: { lineStyle: { color: '#E2E8F0' } },
+      axisLabel: { formatter: '{value} M', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
     },
     yAxis: {
       type: 'value', name: 'Margin %', scale: true,
-      axisLabel: { formatter: '{value}%' }, splitLine: { lineStyle: { color: '#E2E8F0' } },
+      axisLabel: { formatter: '{value}%', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
     },
     series: [{
       type: 'scatter',
@@ -34,7 +36,7 @@ export default function ChartMargin({ filter }) {
         ...p,
         value: [p.omzetM, p.margin],
         itemStyle: {
-          color: p.name === 'Makanan Ringan' ? '#1B6CA8' : p.name === 'Bahan Pokok & Masak' ? '#D95F02' : '#8C959F',
+          color: p.name === 'Makanan Ringan' ? '#2563EB' : p.name === 'Bahan Pokok & Masak' ? '#F59E0B' : '#D1D5DB',
           opacity: LABELLED.includes(p.name) ? 1 : 0.65,
           borderColor: LABELLED.includes(p.name) ? '#ffffff' : 'none',
           borderWidth: LABELLED.includes(p.name) ? 2 : 0,
@@ -43,7 +45,7 @@ export default function ChartMargin({ filter }) {
       markLine: {
         symbol: 'none',
         data: [{ yAxis: +avgMargin.toFixed(1), label: { formatter: `avg ${avgMargin.toFixed(1)}%`, position: 'insideEndTop' } }],
-        lineStyle: { color: '#8C959F', type: 'dashed', width: 1 },
+        lineStyle: { color: '#6B7280', type: 'dashed', width: 1 },
       },
       label: {
         show: true,
@@ -53,11 +55,11 @@ export default function ChartMargin({ filter }) {
       },
       labelLayout: { hideOverlap: true },
     }],
-    textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+    textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
   }), [pts, maxOmzet, avgMargin]);
 
   return (
-    <section className="chart-card span-6">
+    <section className="chart-card span-6 lg:col-span-8">
       <div className="chart-head">
         <h2 className="chart-title">
           {mr && bp ? (

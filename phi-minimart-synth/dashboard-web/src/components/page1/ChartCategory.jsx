@@ -2,13 +2,14 @@ import React, { useMemo } from 'react';
 import cat from '../../data/kategori_growth.json';
 import EChartBox from '../EChartBox';
 import { selectCategoryGrowth } from '../../utils/chartTransforms';
+import { bentoTooltip } from '../../lib/echartsTheme';
 
 export default function ChartCategory() {
   const sorted = useMemo(() => selectCategoryGrowth(cat.rows), []);
   const option = useMemo(() => {
     const data = sorted.map((r) => ({
       value: r.rasio_unit,
-      itemStyle: { color: r.band === 'top' ? '#1B6CA8' : r.band === 'bottom' ? '#D95F02' : '#8C959F' },
+      itemStyle: { color: r.band === 'top' ? '#2563EB' : r.band === 'bottom' ? '#F59E0B' : '#D1D5DB' },
       _kat: r.nama_kategori,
       _all: r.rasio_all,
       _unit08: r.unit_08,
@@ -16,6 +17,7 @@ export default function ChartCategory() {
     }));
     return {
       tooltip: {
+        ...bentoTooltip,
         trigger: 'item',
         formatter: (p) => {
           const d = p.data;
@@ -25,23 +27,23 @@ export default function ChartCategory() {
         },
       },
       grid: { left: 170, right: 40, top: 20, bottom: 28 },
-      xAxis: { type: 'value', axisLabel: { formatter: '{value}x' }, splitLine: { lineStyle: { color: '#E2E8F0' } } },
-      yAxis: { type: 'category', data: sorted.map((r) => r.nama_kategori), inverse: true, axisLabel: { fontSize: 11 } },
+      xAxis: { type: 'value', axisLabel: { formatter: '{value}x', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } } },
+      yAxis: { type: 'category', data: sorted.map((r) => r.nama_kategori), inverse: true, axisLabel: { fontSize: 11, color: '#111827' } },
       series: [{
         type: 'bar', barWidth: 14, data,
         label: { show: true, position: 'right', formatter: '{c}x', fontSize: 11 },
         markLine: {
           silent: true, symbol: 'none',
           data: [{ xAxis: 1, label: { formatter: 'tidak berubah', position: 'insideStartTop', fontSize: 10 } }],
-          lineStyle: { color: '#8C959F', type: 'dashed', width: 1 },
+          lineStyle: { color: '#6B7280', type: 'dashed', width: 1 },
         },
       }],
-      textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+      textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
     };
   }, [sorted]);
 
   return (
-    <section className="chart-card span-6">
+    <section className="chart-card span-6 lg:col-span-4">
       <div className="chart-head">
         <h2 className="chart-title">
           <span className="kw-accent">Minuman Ringan</span> memimpin pertumbuhan same-store (2,32x), sedangkan <span className="kw-negative">Mi &amp; Makanan Instan</span> paling lambat (1,18x)
