@@ -33,6 +33,9 @@ button:focus-visible, select:focus-visible {
 .span-6 { grid-column: span 6; }
 .span-7 { grid-column: span 7; }
 .span-5 { grid-column: span 5; }
+.span-4 { grid-column: span 4; }
+.span-3 { grid-column: span 3; }
+.span-2 { grid-column: span 2; }
 .span-12 { grid-column: span 12; }
 
 .kpi-strip {
@@ -155,7 +158,7 @@ button:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 1024px) {
-  .span-6, .span-7, .span-5 { grid-column: span 12; }
+  .span-6, .span-7, .span-5, .span-4, .span-3, .span-2 { grid-column: span 12; }
   .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-grid { grid-template-columns: 1fr; }
   .echart-box { height: 280px; }

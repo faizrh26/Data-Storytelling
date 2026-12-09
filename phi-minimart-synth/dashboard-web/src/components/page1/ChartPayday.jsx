@@ -28,7 +28,7 @@ export default function ChartPayday({ filter }) {
       axisLabel: {
         fontSize: 10,
         color: '#6B7280',
-        interval: (idx) => idx % 5 === 0 || idx >= 25,
+        interval: 4,
       },
       axisLine: { lineStyle: { color: '#E5E7EB' } },
     },
@@ -81,7 +81,7 @@ export default function ChartPayday({ filter }) {
     <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
         <h2 className="chart-title">Belanja Akhir Bulan: Naik di Tgl 26-31</h2>
-        <p className="text-xs text-gray-500 mt-1">Skala Y dipotong mulai 185 jt agar selisih terlihat</p>
+        <p className="text-xs text-gray-500 mt-1">Lonjakan +12% terjadi saat siklus gajian akhir bulan</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel={`Garis omzet harian rata-rata tanggal 1 sampai 31 dalam Rp juta, area biru pada tanggal 26-31, puncak tanggal ${peakDay} sebesar Rp ${peakVal} juta`} />
     </section>

@@ -48,7 +48,7 @@ export default function ChartExpansion({ filter }) {
     return {
       tooltip: { ...bentoTooltip, trigger: 'axis' },
       legend: { show: false },
-      grid: { left: 52, right: 16, top: 24, bottom: 28 },
+      grid: { left: 52, right: 56, top: 24, bottom: 28 },
       xAxis: {
         type: 'category', data: quarterLabels,
         axisLabel: {
@@ -87,12 +87,12 @@ export default function ChartExpansion({ filter }) {
   }, [filter]);
 
   return (
-    <section className="chart-card span-4 lg:col-span-4">
+    <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
         <div className="min-w-0">
           <h2 className="chart-title">Kontribusi Cabang Baru</h2>
         </div>
-        <p className="text-xs text-gray-500 mt-1 shrink-0">18 baru vs 12 lama · per kuartal</p>
+        <p className="text-xs text-gray-500 mt-1">Kenaikan didorong pembukaan 18 cabang baru sejak 2009</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>

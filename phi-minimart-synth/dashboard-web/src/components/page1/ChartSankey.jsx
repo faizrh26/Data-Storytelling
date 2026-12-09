@@ -39,6 +39,8 @@ export default function ChartSankey({ filter }) {
       },
       series: [{
         type: 'sankey',
+        right: '26%',
+        left: '2%',
         layoutIterations: 32,
         emphasis: { focus: 'adjacency' },
         data: nodes,
@@ -55,6 +57,7 @@ export default function ChartSankey({ filter }) {
     <section className="chart-card span-7 lg:col-span-7">
       <div className="chart-head">
         <h2 className="chart-title">Alur Omzet 2-Level: Wilayah ke Departemen</h2>
+        <p className="text-xs text-gray-500 mt-1">Jawa dan kategori makanan segar mendominasi total omzet</p>
       </div>
       <EChartBox option={option} height={240} ariaLabel="Diagram Sankey 2 level dari Wilayah ke Departemen dengan share persentase" />
     </section>

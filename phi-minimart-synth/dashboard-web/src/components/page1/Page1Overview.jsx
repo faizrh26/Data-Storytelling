@@ -29,16 +29,14 @@ export default function Page1Overview({ filter }) {
         <div className="chart-card lg:col-span-3 min-h-[195px]">
           <div className="kpi-label">Omzet Total</div>
           <div className="kpi-value text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">{fmtM(omzet)}</div>
-          <div className="mt-2 flex items-center gap-2 flex-wrap">
-            <span className="text-xs tabular-nums text-gray-600">{yoy}</span>
+          <div className="mt-2">
             {yoy && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold tabular-nums">{yoy}</span>}
           </div>
         </div>
         <div className="chart-card lg:col-span-3 min-h-[195px]">
           <div className="kpi-label">Laba Kotor &amp; Margin</div>
           <div className="kpi-value text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">{fmtM(laba)}</div>
-          <div className="mt-2 flex items-center gap-2 flex-wrap">
-            <span className="text-xs tabular-nums text-gray-600">Margin {margin}%</span>
+          <div className="mt-2">
             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold tabular-nums">Margin {margin}%</span>
           </div>
         </div>
