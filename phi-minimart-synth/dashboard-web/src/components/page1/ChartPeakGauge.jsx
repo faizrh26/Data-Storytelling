@@ -36,8 +36,8 @@ export default function ChartPeakGauge({ filter }) {
       type: 'pie',
       startAngle: 180,
       endAngle: 360,
-      center: ['50%', '78%'],
-      radius: ['62%', '90%'],
+      center: ['50%', '72%'],
+      radius: ['66%', '95%'],
       padAngle: 4,
       clockwise: true,
       itemStyle: { borderRadius: 6 },
@@ -52,12 +52,12 @@ export default function ChartPeakGauge({ filter }) {
     graphic: [{
       type: 'text',
       left: 'center',
-      top: '60%',
-      style: { text: `${slot.share}%`, textAlign: 'center', fill: '#111827', font: '700 22px Plus Jakarta Sans, sans-serif' },
+      top: '48%',
+      style: { text: `${slot.share}%`, textAlign: 'center', fill: '#111827', font: '800 24px Plus Jakarta Sans, sans-serif', lineHeight: 28 },
     }, {
       type: 'text',
       left: 'center',
-      top: '72%',
+      top: '60%',
       style: { text: `${slot.strukLabel} struk · ${slot.label}`, textAlign: 'center', fill: '#6B7280', font: '600 11px Plus Jakarta Sans, sans-serif' },
     }],
     textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
@@ -67,7 +67,6 @@ export default function ChartPeakGauge({ filter }) {
     <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
         <h2 className="chart-title">Puncak Jam Belanja</h2>
-        <span className="scope-badge">blok 07-23</span>
       </div>
       <div className="flex flex-wrap gap-1.5 mb-2" role="group" aria-label="Pilih slot waktu">
         {blocks.map((b, i) => {
@@ -87,7 +86,7 @@ export default function ChartPeakGauge({ filter }) {
           );
         })}
       </div>
-      <EChartBox option={option} height={135} ariaLabel={`Donut setengah lingkaran empat blok waktu, blok terpilih ${slot.label} sebesar ${slot.share}% atau ${sign}${slot.deltaVsAvg}% terhadap rata-rata 25%`} />
+      <EChartBox option={option} height={185} ariaLabel={`Donut setengah lingkaran empat blok waktu, blok terpilih ${slot.label} sebesar ${slot.share}% atau ${sign}${slot.deltaVsAvg}% terhadap rata-rata 25%`} />
       <div className="flex items-center justify-center gap-2 -mt-1">
         <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums" style={{ backgroundColor: badgeBg, color: badgeFg }}>
           {sign}{slot.deltaVsAvg}% vs rata-rata {slot.baseline}%

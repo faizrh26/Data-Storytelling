@@ -36,11 +36,8 @@ export default function ChartRegion({ filter }) {
   return (
     <section className="chart-card span-5 lg:col-span-5">
       <div className="chart-head">
-        <h2 className="chart-title">
-          {top ? (
-            <><span className="kw-accent">{top.wilayah}</span> mencatat omzet per cabang tertinggi (Rp {top.omzet_per_cabang_M.toFixed(2)} M/thn{filter.tahun !== 'all' ? ` pada ${filter.tahun}` : ''})</>
-          ) : 'Omzet per cabang per wilayah'}
-        </h2>
+        <h2 className="chart-title">Omzet per Cabang per Wilayah</h2>
+        <p className="text-xs text-gray-500 mt-1">Rata-rata per cabang per tahun</p>
       </div>
       <EChartBox option={option} height={210} ariaLabel="Bar horizontal omzet per cabang per tahun per wilayah, wilayah tertinggi di atas" />
     </section>

@@ -49,7 +49,7 @@ export default function ChartHolidayCurves() {
         trigger: 'axis',
         formatter: (ps) => `${ps[0].axisValue}<br/>` + ps.map((p) => `${p.marker} ${p.seriesName}: ${p.value ?? '-'}`).join('<br/>'),
       },
-      grid: { left: 52, right: 16, top: 24, bottom: 36 },
+      grid: { left: 52, right: 64, top: 24, bottom: 36 },
       xAxis: {
         type: 'category', data: xCats,
         name: 'hari relatif', nameLocation: 'middle', nameGap: 24,
@@ -67,10 +67,8 @@ export default function ChartHolidayCurves() {
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
-        <h2 className="chart-title">
-          Belanja <span className="kw-accent">Lebaran</span> dan <span className="kw-negative">Natal</span> naik pada H-7 sampai H-1, lalu turun tajam pada Hari H
-        </h2>
-        <span className="scope-badge">Agregat nasional 2008-2012</span>
+        <h2 className="chart-title">Lonjakan Belanja Hari Raya</h2>
+        <p className="text-xs text-gray-500 mt-1">Lebaran &amp; Natal naik H-7 sampai H-1, turun di Hari H</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Garis indeks belanja H-14 sampai H+7 untuk empat hari raya, tanpa hijau, dengan garis Baseline 100 dan garis vertikal Hari H" />
     </section>

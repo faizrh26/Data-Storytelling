@@ -18,7 +18,7 @@ import ChartSeasonality from './components/page2/ChartSeasonality';
 const VIEWS = [
   { id: 'ringkasan', label: 'Ringkasan & Tren', sub: 'KPI, Ekspansi, Jam Puncak, Gajian' },
   { id: 'alur', label: 'Alur Omzet & Wilayah', sub: 'Sankey, Wilayah, Profil, Top 8 Cabang' },
-  { id: 'kategori', label: 'Kategori & Musiman', sub: 'Margin, Kategori, Hari Raya, Musiman' },
+  { id: 'kategori', label: 'Produk & Hari Raya', sub: 'Margin, Kategori, Hari Raya, Musiman' },
 ];
 
 const TA = [{ v: 'all', label: 'Semua' }, ...meta.tahun.map(t => ({ v: String(t), label: String(t) }))];
@@ -101,7 +101,7 @@ export default function App() {
               </span>
             </button>
             {menuOpen && (
-              <div role="menu" aria-label="Pilih tema" className="absolute left-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-lg border border-gray-200 p-1.5 z-30">
+              <div role="menu" aria-label="Pilih tema" className="absolute left-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-lg border border-gray-200 p-1.5 z-30">
                 {VIEWS.map((v, i) => {
                   const on = view === v.id;
                   return (
@@ -111,21 +111,16 @@ export default function App() {
                       role="menuitemradio"
                       aria-checked={on}
                       onClick={() => { setView(v.id); setMenuOpen(false); }}
-                      className={`w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 ${on ? 'bg-gray-900 text-white' : 'text-ink hover:bg-gray-50'}`}
+                      className={`w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 ${on ? 'bg-gray-900 text-white' : 'text-ink hover:bg-gray-50'}`}
                     >
-                      <span className="text-[11px] tabular-nums opacity-60 mt-0.5">{i + 1}.</span>
-                      <span className="min-w-0">
-                        <span className="block text-xs font-semibold">{v.label}</span>
-                        <span className={`block text-[11px] ${on ? 'text-white/70' : 'text-muted'}`}>{v.sub}</span>
-                      </span>
+                      <span className="text-[11px] tabular-nums opacity-60">{i + 1}.</span>
+                      <span className="block text-xs font-semibold">{v.label}</span>
                     </button>
                   );
                 })}
               </div>
             )}
           </div>
-
-          <span className="hidden sm:inline text-xs text-muted tabular-nums shrink-0">2008-2012 · 30 Cabang</span>
 
           <div className="ml-auto flex items-center gap-2 flex-wrap" role="group" aria-label="Filter dashboard">
             <FilterSelect label="Tahun" opts={TA} value={filter.tahun} onChange={(v) => setFilter((f) => ({ ...f, tahun: v }))} />

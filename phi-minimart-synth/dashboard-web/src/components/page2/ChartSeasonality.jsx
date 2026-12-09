@@ -46,7 +46,7 @@ export default function ChartSeasonality() {
     return {
       tooltip: { ...bentoTooltip, trigger: 'axis' },
       legend: { show: true, bottom: 0, left: 'center', itemWidth: 14, itemHeight: 2, textStyle: { fontSize: 11, color: '#111827' } },
-      grid: { left: 44, right: 16, top: 24, bottom: 52 },
+      grid: { left: 44, right: 64, top: 24, bottom: 52 },
       xAxis: { type: 'category', data: MONTHS, axisLabel: { fontSize: 11, interval: 0, color: '#6B7280' }, splitLine: { show: false } },
       yAxis: {
         type: 'value',
@@ -82,10 +82,8 @@ export default function ChartSeasonality() {
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
-        <h2 className="chart-title">
-          <span className="kw-accent">Kurma</span> memuncak Juli-Agustus (indeks {kurmaPeak}), <span className="kw-accent">Alat Tulis</span> melonjak Juli (indeks {alatPeak})
-        </h2>
-        <span className="scope-badge">Agregat nasional 2008-2012</span>
+        <h2 className="chart-title">Kurma Puncak Juli-Agustus</h2>
+        <p className="text-xs text-gray-500 mt-1">Indeks bulanan, garis putus-putus = rata-rata</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Garis indeks musiman bulanan 5 kategori, biru untuk Kurma dan Alat Tulis, garis putus-putus indeks 100" />
     </section>

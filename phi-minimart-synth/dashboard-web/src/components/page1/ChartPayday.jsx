@@ -78,12 +78,10 @@ export default function ChartPayday({ filter }) {
   }), [domVals, categories, peakDay, peakVal, naikPct]);
 
   return (
-    <section className="chart-card span-4 lg:col-span-4">
+    <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
-        <h2 className="chart-title">
-          Pola Gajian Bulanan (Tanggal 1-31): melonjak pada <span className="kw-accent">tanggal 26-31</span>
-        </h2>
-        <span className="scope-badge">Skala Y dipotong mulai 185 jt untuk memperjelas selisih</span>
+        <h2 className="chart-title">Belanja Akhir Bulan: Naik di Tgl 26-31</h2>
+        <p className="text-xs text-gray-500 mt-1">Skala Y dipotong mulai 185 jt agar selisih terlihat</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel={`Garis omzet harian rata-rata tanggal 1 sampai 31 dalam Rp juta, area biru pada tanggal 26-31, puncak tanggal ${peakDay} sebesar Rp ${peakVal} juta`} />
     </section>

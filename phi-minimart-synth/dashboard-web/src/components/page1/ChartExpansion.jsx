@@ -87,13 +87,12 @@ export default function ChartExpansion({ filter }) {
   }, [filter]);
 
   return (
-    <section className="chart-card span-5 lg:col-span-5">
+    <section className="chart-card span-4 lg:col-span-4">
       <div className="chart-head">
-        <h2 className="chart-title">
-          {filter.tahun === 'all'
-            ? <>18 cabang baru menyumbang <span className="kw-accent">{share2012}%</span> omzet 2012, melampaui 12 toko lama</>
-            : <>18 cabang baru menyumbang <span className="kw-accent">{shareTotal}%</span> omzet pada filter terpilih</>}
-        </h2>
+        <div className="min-w-0">
+          <h2 className="chart-title">Kontribusi Cabang Baru</h2>
+        </div>
+        <p className="text-xs text-gray-500 mt-1 shrink-0">18 baru vs 12 lama · per kuartal</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>

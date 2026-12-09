@@ -92,18 +92,19 @@ button:focus-visible, select:focus-visible {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   min-width: 0;
 }
 
 .chart-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
   margin: 0;
   letter-spacing: -0.01em;
   overflow: hidden;
   overflow-wrap: anywhere;
+  color: #111827;
 }
 
 .scope-badge {

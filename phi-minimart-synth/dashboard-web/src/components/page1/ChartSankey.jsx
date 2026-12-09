@@ -8,7 +8,6 @@ const PALETTE = ['#2563EB', '#7C3AED', '#10B981', '#F59E0B', '#06B6D4', '#EF4444
 
 export default function ChartSankey({ filter }) {
   const sankey = useMemo(() => aggregateSankey(dep.rows, filter), [filter]);
-
   const option = useMemo(() => {
     const nameColor = {};
     sankey.nodes.forEach((n, i) => { nameColor[n.name] = PALETTE[i % PALETTE.length]; });
@@ -56,7 +55,6 @@ export default function ChartSankey({ filter }) {
     <section className="chart-card span-7 lg:col-span-7">
       <div className="chart-head">
         <h2 className="chart-title">Alur Omzet 2-Level: Wilayah ke Departemen</h2>
-        <span className="scope-badge">Total Rp {sankey.totalM} M</span>
       </div>
       <EChartBox option={option} height={240} ariaLabel="Diagram Sankey 2 level dari Wilayah ke Departemen dengan share persentase" />
     </section>

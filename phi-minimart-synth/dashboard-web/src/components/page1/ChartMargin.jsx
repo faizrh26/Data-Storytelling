@@ -61,11 +61,8 @@ export default function ChartMargin({ filter }) {
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
-        <h2 className="chart-title">
-          {mr && bp ? (
-            <><span className="kw-accent">Makanan Ringan</span> mencetak margin {mr.margin}%, sedangkan <span className="kw-negative">Bahan Pokok &amp; Masak</span> hanya {bp.margin}%</>
-          ) : 'Perbandingan omzet dan margin kotor per departemen'}
-        </h2>
+        <h2 className="chart-title">Margin Tertinggi: Makanan Ringan</h2>
+        <p className="text-xs text-gray-500 mt-1">Omzet vs margin per departemen</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
     </section>
