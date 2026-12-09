@@ -36,7 +36,7 @@ export default function ChartMargin({ filter }) {
         ...p,
         value: [p.omzetM, p.margin],
         itemStyle: {
-          color: p.name === 'Makanan Ringan' ? '#2563EB' : p.name === 'Bahan Pokok & Masak' ? '#F59E0B' : '#D1D5DB',
+          color: p.name === 'Makanan Ringan' ? '#2563EB' : p.name === 'Bahan Pokok & Masak' ? '#F59E0B' : p.name === 'Makanan Segar' ? '#10B981' : '#D1D5DB',
           opacity: LABELLED.includes(p.name) ? 1 : 0.65,
           borderColor: LABELLED.includes(p.name) ? '#ffffff' : 'none',
           borderWidth: LABELLED.includes(p.name) ? 2 : 0,
@@ -56,13 +56,19 @@ export default function ChartMargin({ filter }) {
       labelLayout: { hideOverlap: true },
     }],
     textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
+    graphic: [{
+      type: 'text',
+      right: 8,
+      bottom: 8,
+      style: { text: 'Ukuran titik = besar omzet', fill: '#9CA3AF', font: '600 10px Plus Jakarta Sans, sans-serif', textAlign: 'right' },
+    }],
   }), [pts, maxOmzet, avgMargin]);
 
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
         <h2 className="chart-title">Margin vs Volume</h2>
-        <p className="text-xs text-gray-500 mt-1">Makanan ringan bermargin 24%, bahan pokok unggul di volume</p>
+        <p className="text-xs text-gray-500 mt-1">Makanan segar jadi pendorong utama omzet (Rp 120 M) dengan margin di atas rata-rata</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
     </section>

@@ -56,8 +56,8 @@ export default function ChartSankey({ filter }) {
   return (
     <section className="chart-card span-7 lg:col-span-7">
       <div className="chart-head">
-        <h2 className="chart-title">Alur Omzet</h2>
-        <p className="text-xs text-gray-500 mt-1">Jawa dan makanan segar mendominasi total pendapatan</p>
+        <h2 className="chart-title">Distribusi Omzet per Daerah &amp; Kategori</h2>
+        <p className="text-xs text-gray-500 mt-1">Jawa dan kategori makanan segar menyumbang porsi omzet terbesar</p>
       </div>
       <EChartBox option={option} height={240} ariaLabel="Diagram Sankey 2 level dari Wilayah ke Departemen dengan share persentase" />
     </section>

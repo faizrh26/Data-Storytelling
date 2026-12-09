@@ -29,7 +29,7 @@ export default function ChartPeakGauge({ filter }) {
       formatter: (p) => {
         const b = blocks.find((x) => x.label === p.name);
         if (!b) return p.name;
-        return `${b.label} · ${b.tone}<br/>${b.share}% · ${b.strukLabel} struk`;
+        return `${b.label} · ${b.tone}<br/>${b.share}% · ${b.strukLabel} transaksi`;
       },
     },
     series: [{
@@ -58,7 +58,7 @@ export default function ChartPeakGauge({ filter }) {
       type: 'text',
       left: 'center',
       top: '60%',
-      style: { text: `${slot.strukLabel} struk · ${slot.label}`, textAlign: 'center', fill: '#6B7280', font: '600 11px Plus Jakarta Sans, sans-serif' },
+      style: { text: `${slot.strukLabel} transaksi · ${slot.label}`, textAlign: 'center', fill: '#6B7280', font: '600 11px Plus Jakarta Sans, sans-serif' },
     }],
     textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
   }), [blocks, slotIdx, slot]);

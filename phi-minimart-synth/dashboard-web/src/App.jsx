@@ -16,7 +16,7 @@ import ChartSeasonality from './components/page2/ChartSeasonality';
 
 const VIEWS = [
   { id: 'ringkasan', label: 'Ringkasan & Tren', sub: 'KPI, Ekspansi, Jam Puncak, Gajian' },
-  { id: 'alur', label: 'Alur Omzet & Wilayah', sub: 'Sankey, Wilayah, Profil, Top 8 Cabang' },
+  { id: 'alur', label: 'Distribusi Omzet & Wilayah', sub: 'Sankey, Wilayah, Profil, Top 8 Cabang' },
   { id: 'kategori', label: 'Produk & Hari Raya', sub: 'Margin, Kategori, Hari Raya, Musiman' },
 ];
 
@@ -79,7 +79,7 @@ export default function App() {
   }, [menuOpen]);
 
   return (
-    <div className="min-h-screen bg-canvas text-ink font-sans tabular-nums">
+    <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-ink font-sans tabular-nums">
       <header className="bg-white border-b border-gray-200 px-4 py-2 sticky top-0 z-20">
         <div className="w-full max-w-[1680px] mx-auto flex items-center gap-3 flex-wrap">
           <div ref={menuRef} className="relative min-w-0">
@@ -142,11 +142,11 @@ export default function App() {
         </div>
       </header>
 
-      <main className="w-full max-w-[1680px] mx-auto px-4 py-3">
+      <main className="w-full max-w-[1680px] mx-auto px-4 py-3 flex-1 flex flex-col">
         {view === 'ringkasan' && (
           <>
             <Page1Overview filter={filter} />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 mt-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-[auto_1fr] gap-3 mt-3 flex-1">
               <ChartPeakGauge filter={filter} />
               <ChartExpansion filter={filter} />
               <ChartPayday filter={filter} />
@@ -156,7 +156,7 @@ export default function App() {
         )}
 
         {view === 'alur' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-2 gap-3 flex-1">
             <ChartSankey filter={filter} />
             <ChartProfilShare filter={filter} />
             <ChartRegion filter={filter} />
@@ -165,7 +165,7 @@ export default function App() {
         )}
 
         {view === 'kategori' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-2 gap-3 flex-1">
             <ChartMargin filter={filter} />
             <ChartCategory filter={filter} />
             <ChartHolidayCurves filter={filter} />
