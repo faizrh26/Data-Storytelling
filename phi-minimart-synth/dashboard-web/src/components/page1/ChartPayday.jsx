@@ -80,8 +80,8 @@ export default function ChartPayday({ filter }) {
   return (
     <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
-        <h2 className="chart-title">Belanja Akhir Bulan: Naik di Tgl 26-31</h2>
-        <p className="text-xs text-gray-500 mt-1">Lonjakan +12% terjadi saat siklus gajian akhir bulan</p>
+        <h2 className="chart-title">Belanja Akhir Bulan</h2>
+        <p className="text-xs text-gray-500 mt-1">Omzet naik +12% pada periode gajian tgl 26-31</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel={`Garis omzet harian rata-rata tanggal 1 sampai 31 dalam Rp juta, area biru pada tanggal 26-31, puncak tanggal ${peakDay} sebesar Rp ${peakVal} juta`} />
     </section>

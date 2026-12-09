@@ -45,8 +45,8 @@ export default function ChartCategory() {
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
-        <h2 className="chart-title"><span className="kw-accent">Minuman Ringan</span> Tumbuh Paling Cepat</h2>
-        <p className="text-xs text-gray-500 mt-1">Perbandingan omzet 2012 terhadap 2008 pada 12 cabang awal</p>
+        <h2 className="chart-title">Pertumbuhan Produk</h2>
+        <p className="text-xs text-gray-500 mt-1">Minuman ringan tumbuh 2,32x lipat di 12 cabang awal</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Bar horizontal Top 5 dan Bottom 5 kategori cabang lama rasio 2012 vs 2008, terbesar di atas" />
     </section>

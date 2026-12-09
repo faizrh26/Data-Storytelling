@@ -51,7 +51,7 @@ export default function ChartProfilShare({ filter }) {
   return (
     <section className="chart-card span-5 lg:col-span-5">
       <div className="chart-head">
-        <h2 className="chart-title">Kontribusi Profil Lokasi</h2>
+        <h2 className="chart-title">Profil Lokasi</h2>
         <p className="text-xs text-gray-500 mt-1">Perumahan dan industri menyumbang hampir separuh omzet</p>
       </div>
       <div className="flex items-center gap-4">

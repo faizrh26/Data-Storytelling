@@ -81,7 +81,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-canvas text-ink font-sans tabular-nums">
       <header className="bg-white border-b border-gray-200 px-4 py-2 sticky top-0 z-20">
-        <div className="max-w-[1480px] mx-auto flex items-center gap-3 flex-wrap">
+        <div className="w-full max-w-[1680px] mx-auto flex items-center gap-3 flex-wrap">
           <div ref={menuRef} className="relative min-w-0">
             <button
               type="button"
@@ -142,7 +142,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-[1480px] mx-auto px-6 py-4">
+      <main className="w-full max-w-[1680px] mx-auto px-4 py-3">
         {view === 'ringkasan' && (
           <>
             <Page1Overview filter={filter} />

@@ -82,8 +82,8 @@ export default function ChartSeasonality() {
   return (
     <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
-        <h2 className="chart-title">Kurma Puncak Juli-Agustus</h2>
-        <p className="text-xs text-gray-500 mt-1">Permintaan musiman melonjak tajam saat Ramadan dan tahun ajaran baru</p>
+        <h2 className="chart-title">Tren Produk Musiman</h2>
+        <p className="text-xs text-gray-500 mt-1">Kurma dan alat tulis memuncak pada Juli-Agustus</p>
       </div>
       <EChartBox option={option} height={235} ariaLabel="Garis indeks musiman bulanan 5 kategori, biru untuk Kurma dan Alat Tulis, garis putus-putus indeks 100" />
     </section>

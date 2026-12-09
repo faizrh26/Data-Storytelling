@@ -63,8 +63,8 @@ export default function ChartWeekday({ filter }) {
   return (
     <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
-        <h2 className="chart-title">Transaksi per Hari: <span className="kw-accent">{peakDay}</span> Paling Ramai</h2>
-        <p className="text-xs text-gray-500 mt-1">Puncak belanja mingguan terjadi menjelang akhir pekan</p>
+        <h2 className="chart-title">Transaksi Harian</h2>
+        <p className="text-xs text-gray-500 mt-1">Jumat mencatat rata-rata omzet harian tertinggi</p>
       </div>
       <EChartBox option={option} height={225} ariaLabel={`Batang omzet harian rata-rata Senin sampai Minggu dalam Rp juta, ${peakDay} disorot biru, akhir pekan rata-rata Rp ${weekendAvg} juta dibanding hari kerja Rp ${weekdayAvg} juta`} />
     </section>
