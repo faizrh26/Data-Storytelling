@@ -26,9 +26,9 @@ export default function ChartCategory() {
           return txt + allTxt + `<br/>unit 2008 ${d._unit08.toLocaleString('id-ID')} sampai 2012 ${d._unit12.toLocaleString('id-ID')}`;
         },
       },
-      grid: { left: 190, right: 64, top: 24, bottom: 28, containLabel: true },
+      grid: { top: 8, right: 44, bottom: 20, left: 12, containLabel: true },
       xAxis: { type: 'value', axisLabel: { formatter: '{value}x', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } } },
-      yAxis: { type: 'category', data: sorted.map((r) => r.nama_kategori), inverse: true, axisLabel: { fontSize: 11, color: '#111827' } },
+      yAxis: { type: 'category', data: sorted.map((r) => r.nama_kategori), inverse: true, axisLabel: { fontSize: 11, color: '#111827', align: 'right', margin: 10 } },
       series: [{
         type: 'bar', barWidth: 14, data,
         label: { show: true, position: 'right', formatter: '{c}x', fontSize: 11 },

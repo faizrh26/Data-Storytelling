@@ -64,7 +64,7 @@ export default function ChartPeakGauge({ filter }) {
   }), [blocks, slotIdx, slot]);
 
   return (
-    <section className="chart-card span-3 lg:col-span-3">
+    <section className="chart-card span-4 lg:col-span-4 flex flex-col min-h-0 h-full">
       <div className="chart-head">
         <h2 className="chart-title">Puncak Jam Belanja</h2>
       </div>
@@ -86,7 +86,7 @@ export default function ChartPeakGauge({ filter }) {
           );
         })}
       </div>
-      <EChartBox option={option} height={185} ariaLabel={`Donut setengah lingkaran empat blok waktu, blok terpilih ${slot.label} sebesar ${slot.share}% atau ${sign}${slot.deltaVsAvg}% terhadap rata-rata 25%`} />
+      <EChartBox option={option} fill ariaLabel={`Donut setengah lingkaran empat blok waktu, blok terpilih ${slot.label} sebesar ${slot.share}% atau ${sign}${slot.deltaVsAvg}% terhadap rata-rata 25%`} />
       <div className="flex items-center justify-center gap-2 -mt-1">
         <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums" style={{ backgroundColor: badgeBg, color: badgeFg }}>
           {sign}{slot.deltaVsAvg}% vs rata-rata {slot.baseline}%

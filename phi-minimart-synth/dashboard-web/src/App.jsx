@@ -79,7 +79,7 @@ export default function App() {
   }, [menuOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-ink font-sans tabular-nums">
+    <div className={`min-h-screen ${view === 'ringkasan' ? 'lg:h-screen lg:overflow-hidden' : ''} flex flex-col bg-[#F5F6F8] text-ink font-sans tabular-nums`}>
       <header className="bg-white border-b border-gray-200 px-4 py-2 sticky top-0 z-20">
         <div className="w-full max-w-[1680px] mx-auto flex items-center gap-3 flex-wrap">
           <div ref={menuRef} className="relative min-w-0">
@@ -142,21 +142,19 @@ export default function App() {
         </div>
       </header>
 
-      <main className="w-full max-w-[1680px] mx-auto px-4 py-3 flex-1 flex flex-col">
+      <main className="w-full max-w-[1680px] mx-auto px-4 py-3 flex-1 flex flex-col min-h-0">
         {view === 'ringkasan' && (
-          <>
+          <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[auto_1.15fr_1fr] gap-3">
             <Page1Overview filter={filter} />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-[auto_1fr] gap-3 mt-3 flex-1">
-              <ChartPeakGauge filter={filter} />
-              <ChartExpansion filter={filter} />
-              <ChartPayday filter={filter} />
-              <ChartWeekday filter={filter} />
-            </div>
-          </>
+            <ChartExpansion filter={filter} />
+            <ChartPeakGauge filter={filter} />
+            <ChartPayday filter={filter} />
+            <ChartWeekday filter={filter} />
+          </div>
         )}
 
         {view === 'alur' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-2 gap-3 flex-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-3 flex-1 min-h-0">
             <ChartSankey filter={filter} />
             <ChartProfilShare filter={filter} />
             <ChartRegion filter={filter} />
@@ -165,7 +163,7 @@ export default function App() {
         )}
 
         {view === 'kategori' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 grid-rows-2 gap-3 flex-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 gap-3 flex-1 min-h-0">
             <ChartMargin filter={filter} />
             <ChartCategory filter={filter} />
             <ChartHolidayCurves filter={filter} />

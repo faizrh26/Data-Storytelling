@@ -87,14 +87,14 @@ export default function ChartExpansion({ filter }) {
   }, [filter]);
 
   return (
-    <section className="chart-card span-3 lg:col-span-3">
+    <section className="chart-card span-8 lg:col-span-8 flex flex-col min-h-0 h-full">
       <div className="chart-head">
         <div className="min-w-0">
           <h2 className="chart-title">Ekspansi Cabang</h2>
         </div>
         <p className="text-xs text-gray-500 mt-1">18 cabang baru menyumbang 56,8% omzet di 2012</p>
       </div>
-      <EChartBox option={option} height={225} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
+      <EChartBox option={option} fill ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>
   );
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import * as echarts from 'echarts';
 import { bentoTooltip, bentoAxis, bentoText } from '../lib/echartsTheme';
 
-export default function EChartBox({ option, height = 280, ariaLabel = 'Grafik ECharts' }) {
+export default function EChartBox({ option, height = 280, fill = false, ariaLabel = 'Grafik ECharts' }) {
   const ref = useRef(null);
   const chartRef = useRef(null);
   const merged = useMemo(() => {
@@ -34,7 +34,11 @@ export default function EChartBox({ option, height = 280, ariaLabel = 'Grafik EC
   // Also resize when height prop changes (tab switch may mount with fixed height)
   useEffect(() => {
     if (chartRef.current) chartRef.current.resize();
-  }, [height]);
+  }, [height, fill]);
+
+  if (fill) {
+    return <div ref={ref} className="h-full w-full min-h-[160px] flex-1" role="img" aria-label={ariaLabel} />;
+  }
 
   return <div ref={ref} className="echart-box h-[280px] w-full" style={{ height }} role="img" aria-label={ariaLabel} />;
 }

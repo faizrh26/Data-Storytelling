@@ -61,12 +61,12 @@ export default function ChartWeekday({ filter }) {
   }), [dowVals, peakIdx]);
 
   return (
-    <section className="chart-card span-3 lg:col-span-3">
+    <section className="chart-card span-5 lg:col-span-5 flex flex-col min-h-0 h-full">
       <div className="chart-head">
         <h2 className="chart-title">Transaksi Harian</h2>
         <p className="text-xs text-gray-500 mt-1">Jumat mencatat rata-rata omzet harian tertinggi</p>
       </div>
-      <EChartBox option={option} height={225} ariaLabel={`Batang omzet harian rata-rata Senin sampai Minggu dalam Rp juta, ${peakDay} disorot biru, akhir pekan rata-rata Rp ${weekendAvg} juta dibanding hari kerja Rp ${weekdayAvg} juta`} />
+      <EChartBox option={option} fill ariaLabel={`Batang omzet harian rata-rata Senin sampai Minggu dalam Rp juta, ${peakDay} disorot biru, akhir pekan rata-rata Rp ${weekendAvg} juta dibanding hari kerja Rp ${weekdayAvg} juta`} />
     </section>
   );
 }
