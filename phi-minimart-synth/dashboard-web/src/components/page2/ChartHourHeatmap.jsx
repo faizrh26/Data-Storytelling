@@ -50,17 +50,16 @@ export default function ChartHourHeatmap({ filter }) {
       const row = Math.floor(i / cols);
       const gx = col * (100 / cols) + (col ? 6 : 0);
       const gw = 100 / cols - 6;
-      const gy = row * (92 / rowsCount) + 8;
-      const gh = 92 / rowsCount - 4;
-      grid.push({ left: `${gx + 3}%`, width: `${gw}%`, top: `${gy}%`, height: `${gh}%`, containLabel: true });
-      // Judul panel di dalam chart (di atas sumbu Y tiap sub-plot) supaya langsung terbaca
+      const gy = row * (96 / rowsCount) + 4;
+      const gh = 96 / rowsCount - 8;
+      grid.push({ left: `${gx + 3}%`, width: `${gw}%`, top: `${gy + 4}%`, height: `${gh}%`, containLabel: true });
+      // Judul panel pakai title array resmi ECharts (graphic manual tanpa type:'text' bikin 'TypeError: t is not a constructor')
       subTitles.push({
-        id: `panel-title-${i}`,
         text: `${peaks[i].profil}: Puncak ${String(peaks[i].peakJam).padStart(2, '0')}.00 · ${peaks[i].peakPct}%`,
         left: `${gx + 3 + gw / 2}%`,
-        top: `${gy - 2}%`,
+        top: `${gy}%`,
         textAlign: 'center',
-        textStyle: { fontSize: 11, fontWeight: 600, color: '#1F2933', fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+        textStyle: { fontSize: 11, fontWeight: 600, color: '#1F2933', fontFamily: 'Inter, "Segoe UI", system-ui, sans-serif' },
       });
       const isBottom = row === rowsCount - 1;
       xAxis.push({
@@ -77,7 +76,6 @@ export default function ChartHourHeatmap({ filter }) {
       });
     }
     return {
-      animationDurationUpdate: 0,
       tooltip: {
         trigger: 'axis',
         formatter: (ps) => {
@@ -87,12 +85,12 @@ export default function ChartHourHeatmap({ filter }) {
           return `${p.profil} · ${xCats[h]}<br/>${p.pctByHour[h]}% transaksi profil ini (${(p.rawByHour[h] || 0).toLocaleString('id-ID')} struk)`;
         },
       },
-      graphic: subTitles,
+      title: subTitles,
       grid,
       xAxis,
       yAxis,
       series,
-      textStyle: { fontFamily: "'Segoe UI', Inter, system-ui, sans-serif" },
+      textStyle: { fontFamily: 'Inter, "Segoe UI", system-ui, sans-serif' },
     };
   }, [peaks, maxPct]);
 
