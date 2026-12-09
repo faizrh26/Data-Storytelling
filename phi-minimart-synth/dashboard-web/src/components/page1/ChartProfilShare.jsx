@@ -49,12 +49,12 @@ export default function ChartProfilShare({ filter }) {
   }), [shares, totalM]);
 
   return (
-    <section className="chart-card span-6 lg:col-span-4">
+    <section className="chart-card span-5 lg:col-span-5">
       <div className="chart-head">
         <h2 className="chart-title">Kontribusi Profil Lokasi</h2>
       </div>
-      <EChartBox option={option} height={280} ariaLabel="Donut kontribusi omzet per profil lokasi" />
-      <ul className="mt-3 space-y-1">
+      <EChartBox option={option} height={240} ariaLabel="Donut kontribusi omzet per profil lokasi" />
+      <ul className="mt-2 space-y-0.5 columns-2 gap-x-4">
         {shares.map((s, i) => (
           <li key={s.profil} className="flex items-center gap-2 text-xs tabular-nums">
             <span className="w-2 h-2 rounded-full shrink-0" style={{ background: COLORS[i % COLORS.length] }} />

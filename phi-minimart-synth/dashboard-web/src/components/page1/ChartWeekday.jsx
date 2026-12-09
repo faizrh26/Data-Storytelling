@@ -33,6 +33,8 @@ export default function ChartWeekday({ filter }) {
       type: 'value',
       name: 'Rp jt/hari',
       nameTextStyle: { fontSize: 10, color: '#6B7280' },
+      min: (val) => Math.floor(val.min * 0.92),
+      max: (val) => Math.ceil(val.max * 1.03),
       axisLabel: { formatter: '{value}', fontSize: 10, color: '#6B7280' },
       splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
     },
@@ -59,14 +61,14 @@ export default function ChartWeekday({ filter }) {
   }), [dowVals, peakIdx]);
 
   return (
-    <section className="chart-card span-5 lg:col-span-5">
+    <section className="chart-card span-3 lg:col-span-3">
       <div className="chart-head">
         <h2 className="chart-title">
           Performa Penjualan per Hari (Senin-Minggu): <span className="kw-accent">{peakDay}</span> tertinggi
         </h2>
-        <span className="scope-badge">Rata-rata harian · filter Wilayah &amp; Profil</span>
+        <span className="scope-badge">Skala Y dipotong mulai 185 jt untuk memperjelas selisih</span>
       </div>
-      <EChartBox option={option} height={260} ariaLabel={`Batang omzet harian rata-rata Senin sampai Minggu dalam Rp juta, ${peakDay} disorot biru, akhir pekan rata-rata Rp ${weekendAvg} juta dibanding hari kerja Rp ${weekdayAvg} juta`} />
+      <EChartBox option={option} height={225} ariaLabel={`Batang omzet harian rata-rata Senin sampai Minggu dalam Rp juta, ${peakDay} disorot biru, akhir pekan rata-rata Rp ${weekendAvg} juta dibanding hari kerja Rp ${weekdayAvg} juta`} />
     </section>
   );
 }

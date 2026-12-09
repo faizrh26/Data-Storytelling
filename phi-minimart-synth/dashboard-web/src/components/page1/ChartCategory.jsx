@@ -26,7 +26,7 @@ export default function ChartCategory() {
           return txt + allTxt + `<br/>unit 2008 ${d._unit08.toLocaleString('id-ID')} sampai 2012 ${d._unit12.toLocaleString('id-ID')}`;
         },
       },
-      grid: { left: 170, right: 40, top: 20, bottom: 28 },
+      grid: { left: 170, right: 16, top: 24, bottom: 28, containLabel: true },
       xAxis: { type: 'value', axisLabel: { formatter: '{value}x', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } } },
       yAxis: { type: 'category', data: sorted.map((r) => r.nama_kategori), inverse: true, axisLabel: { fontSize: 11, color: '#111827' } },
       series: [{
@@ -43,14 +43,14 @@ export default function ChartCategory() {
   }, [sorted]);
 
   return (
-    <section className="chart-card span-6 lg:col-span-4">
+    <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
         <h2 className="chart-title">
           <span className="kw-accent">Minuman Ringan</span> memimpin pertumbuhan same-store (2,32x), sedangkan <span className="kw-negative">Mi &amp; Makanan Instan</span> paling lambat (1,18x)
         </h2>
         <span className="scope-badge">Nasional 2008-2012 · same-store</span>
       </div>
-      <EChartBox option={option} height={280} ariaLabel="Bar horizontal Top 5 dan Bottom 5 kategori same-store rasio 2012 vs 2008, terbesar di atas" />
+      <EChartBox option={option} height={235} ariaLabel="Bar horizontal Top 5 dan Bottom 5 kategori same-store rasio 2012 vs 2008, terbesar di atas" />
     </section>
   );
 }

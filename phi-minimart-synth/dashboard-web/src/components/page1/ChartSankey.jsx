@@ -53,12 +53,12 @@ export default function ChartSankey({ filter }) {
   }, [sankey]);
 
   return (
-    <section className="chart-card span-12 lg:col-span-12">
+    <section className="chart-card span-7 lg:col-span-7">
       <div className="chart-head">
         <h2 className="chart-title">Alur Omzet 2-Level: Wilayah ke Departemen</h2>
         <span className="scope-badge">Total Rp {sankey.totalM} M</span>
       </div>
-      <EChartBox option={option} height={340} ariaLabel="Diagram Sankey 2 level dari Wilayah ke Departemen dengan share persentase" />
+      <EChartBox option={option} height={240} ariaLabel="Diagram Sankey 2 level dari Wilayah ke Departemen dengan share persentase" />
     </section>
   );
 }

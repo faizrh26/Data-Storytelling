@@ -38,15 +38,15 @@ button:focus-visible, select:focus-visible {
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 0;
 }
 
 .kpi-card {
   background: #FFFFFF;
   border-radius: 16px;
   border: 1px solid #E5E7EB;
-  padding: 20px;
+  padding: 16px;
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
 }
 
@@ -54,7 +54,7 @@ button:focus-visible, select:focus-visible {
   font-size: 11px;
   font-weight: 600;
   color: #6B7280;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -81,8 +81,10 @@ button:focus-visible, select:focus-visible {
   background: #FFFFFF;
   border-radius: 16px;
   border: 1px solid #E5E7EB;
-  padding: 20px;
+  padding: 16px;
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .chart-head {
@@ -90,15 +92,18 @@ button:focus-visible, select:focus-visible {
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  min-width: 0;
 }
 
 .chart-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   margin: 0;
   letter-spacing: -0.01em;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .scope-badge {
@@ -114,17 +119,17 @@ button:focus-visible, select:focus-visible {
 }
 
 .cta-strip {
-  margin-top: 16px;
+  margin-top: 0;
   background: #FFFFFF;
   border-radius: 16px;
   border: 1px solid #E5E7EB;
-  padding: 20px;
+  padding: 16px;
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
   grid-column: span 12;
 }
 
 .cta-strip h2 {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.01em;

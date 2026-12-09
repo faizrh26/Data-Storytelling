@@ -48,7 +48,7 @@ export default function ChartExpansion({ filter }) {
     return {
       tooltip: { ...bentoTooltip, trigger: 'axis' },
       legend: { show: false },
-      grid: { left: 52, right: 116, top: 24, bottom: 28 },
+      grid: { left: 52, right: 16, top: 24, bottom: 28 },
       xAxis: {
         type: 'category', data: quarterLabels,
         axisLabel: {
@@ -87,7 +87,7 @@ export default function ChartExpansion({ filter }) {
   }, [filter]);
 
   return (
-    <section className="chart-card span-7 lg:col-span-8">
+    <section className="chart-card span-5 lg:col-span-5">
       <div className="chart-head">
         <h2 className="chart-title">
           {filter.tahun === 'all'
@@ -95,7 +95,7 @@ export default function ChartExpansion({ filter }) {
             : <>18 cabang baru menyumbang <span className="kw-accent">{shareTotal}%</span> omzet pada filter terpilih</>}
         </h2>
       </div>
-      <EChartBox option={option} height={280} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
+      <EChartBox option={option} height={225} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>
   );
 }

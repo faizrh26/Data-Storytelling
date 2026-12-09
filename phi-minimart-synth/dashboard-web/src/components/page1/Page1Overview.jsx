@@ -21,42 +21,27 @@ export default function Page1Overview({ filter }) {
   const shareBaru = omzet ? ((omzet - omzetLama) / omzet * 100).toFixed(1) : '-';
   const shareLama = omzet ? ((omzetLama / omzet) * 100).toFixed(1) : '-';
 
-  const share2012 = useMemo(() => {
-    let o = 0;
-    let n = 0;
-    for (const r of rows) {
-      if (r.tahun !== 2012) continue;
-      if (f.wilayah && r.wilayah !== f.wilayah) continue;
-      if (f.profil_lokasi && r.profil_lokasi !== f.profil_lokasi) continue;
-      o += r.omzet;
-      if (!r.is_old12) n += r.omzet;
-    }
-    return o ? (n / o * 100).toFixed(1) : '-';
-  }, [filter]);
-
   const yoy = useMemo(() => computeYoyLabel(rows, filter), [filter]);
+
+  const cards = [
+    { label: 'Omzet Total', value: fmtM(omzet), sub: `${yoy} ${yoy && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold ml-1 tabular-nums">{yoy}</span>}` },
+    { label: 'Laba Kotor & Margin', value: fmtM(laba), sub: `Margin ${margin}% <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold ml-1 tabular-nums">Margin {margin}%</span>` },
+    { label: 'Jumlah Struk', value: fmtJuta(struk), sub: `Rata-rata ${avgTicket ? `Rp ${Math.round(avgTicket).toLocaleString('id-ID')}` : '-'}/struk · ${(struk ? (item / struk).toFixed(2) : '-')} item/struk` },
+  ];
 
   return (
     <>
-      <section className="kpi-strip" aria-label="KPI utama">
-        <div className="kpi-card">
-          <div className="kpi-label">Omzet Total</div>
-          <div className="kpi-value">{fmtM(omzet)}</div>
-          <div className="kpi-sub">{yoy} {yoy && <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold ml-1 tabular-nums">{yoy}</span>}</div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Laba Kotor &amp; Margin</div>
-          <div className="kpi-value">{fmtM(laba)}</div>
-          <div className="kpi-sub">Margin {margin}% <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 text-[11px] font-semibold ml-1 tabular-nums">Margin {margin}%</span></div>
-        </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Jumlah Struk</div>
-          <div className="kpi-value">{fmtJuta(struk)}</div>
-          <div className="kpi-sub">Rata-rata {avgTicket ? `Rp ${Math.round(avgTicket).toLocaleString('id-ID')}` : '-'}/struk · {(struk ? (item / struk).toFixed(2) : '-')} item/struk</div>
-        </div>
-        <div className="kpi-card">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3" aria-label="KPI utama">
+        {cards.map((c) => (
+          <div key={c.label} className="chart-card lg:col-span-3 min-h-[195px]">
+            <div className="kpi-label">{c.label}</div>
+            <div className="kpi-value !text-[26px]">{c.value}</div>
+            <div className="kpi-sub">{c.sub}</div>
+          </div>
+        ))}
+        <div className="chart-card lg:col-span-3 min-h-[195px]">
           <div className="kpi-label">Cabang Lama vs Baru</div>
-          <div className="kpi-value">{shareBaru}%</div>
+          <div className="kpi-value !text-[26px]">{shareBaru}%</div>
           <div className="kpi-sub">
             <span className="tabular-nums">12 Lama: {shareLama}% · 18 Baru: {shareBaru}%</span>
             <span className="block mt-2 h-1.5 rounded-full bg-gray-200 overflow-hidden">
@@ -65,7 +50,6 @@ export default function Page1Overview({ filter }) {
             <span className="block mt-1 h-1.5 rounded-full bg-gray-200 overflow-hidden">
               <span className="block h-full bg-primary" style={{ width: `${shareBaru}%` }} />
             </span>
-            <span className="block mt-1 text-[11px] text-muted tabular-nums">{filter.tahun === 'all' ? `Kumulatif 2008-2012 (${share2012}% baru pada 2012)` : '18 cabang baru vs 12 toko lama'}</span>
           </div>
         </div>
       </section>

@@ -36,6 +36,8 @@ export default function ChartPayday({ filter }) {
       type: 'value',
       name: 'Rp jt/hari',
       nameTextStyle: { fontSize: 10, color: '#6B7280' },
+      min: (val) => Math.floor(val.min * 0.92),
+      max: (val) => Math.ceil(val.max * 1.03),
       axisLabel: { formatter: '{value}', fontSize: 10, color: '#6B7280' },
       splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
     },
@@ -56,7 +58,7 @@ export default function ChartPayday({ filter }) {
           data: [[{ xAxis: '26' }, { xAxis: '31' }]],
           label: {
             show: true,
-            position: 'insideTop',
+            position: 'insideTopLeft',
             formatter: `Gajian 26-31 (+${naikPct}%)`,
             color: '#2563EB',
             fontSize: 10,
@@ -76,14 +78,14 @@ export default function ChartPayday({ filter }) {
   }), [domVals, categories, peakDay, peakVal, naikPct]);
 
   return (
-    <section className="chart-card span-7 lg:col-span-7">
+    <section className="chart-card span-4 lg:col-span-4">
       <div className="chart-head">
         <h2 className="chart-title">
           Pola Gajian Bulanan (Tanggal 1-31): melonjak pada <span className="kw-accent">tanggal 26-31</span>
         </h2>
-        <span className="scope-badge">Rata-rata harian · filter Wilayah &amp; Profil</span>
+        <span className="scope-badge">Skala Y dipotong mulai 185 jt untuk memperjelas selisih</span>
       </div>
-      <EChartBox option={option} height={260} ariaLabel={`Garis omzet harian rata-rata tanggal 1 sampai 31 dalam Rp juta, area biru pada tanggal 26-31, puncak tanggal ${peakDay} sebesar Rp ${peakVal} juta`} />
+      <EChartBox option={option} height={225} ariaLabel={`Garis omzet harian rata-rata tanggal 1 sampai 31 dalam Rp juta, area biru pada tanggal 26-31, puncak tanggal ${peakDay} sebesar Rp ${peakVal} juta`} />
     </section>
   );
 }

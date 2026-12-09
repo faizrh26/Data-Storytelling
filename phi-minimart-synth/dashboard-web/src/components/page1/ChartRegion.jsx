@@ -34,7 +34,7 @@ export default function ChartRegion({ filter }) {
   }, [arr, latestYear, top]);
 
   return (
-    <section className="chart-card span-5 lg:col-span-12">
+    <section className="chart-card span-5 lg:col-span-5">
       <div className="chart-head">
         <h2 className="chart-title">
           {top ? (
@@ -42,7 +42,7 @@ export default function ChartRegion({ filter }) {
           ) : 'Omzet per cabang per wilayah'}
         </h2>
       </div>
-      <EChartBox option={option} height={280} ariaLabel="Bar horizontal omzet per cabang per tahun per wilayah, wilayah tertinggi di atas" />
+      <EChartBox option={option} height={210} ariaLabel="Bar horizontal omzet per cabang per tahun per wilayah, wilayah tertinggi di atas" />
     </section>
   );
 }

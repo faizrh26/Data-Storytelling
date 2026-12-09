@@ -19,7 +19,7 @@ export default function ChartMargin({ filter }) {
       trigger: 'item',
       formatter: (p) => `${p.data.name}<br/>Omzet Rp ${p.data.omzetM.toFixed(1)} M<br/>Margin ${p.data.margin}%<br/>Unit ${p.data.unit.toLocaleString('id-ID')}`,
     },
-    grid: { left: 56, right: 16, top: 24, bottom: 36 },
+    grid: { left: 56, right: 16, top: 28, bottom: 36 },
     xAxis: {
       type: 'value', name: 'Omzet (M)', nameLocation: 'middle', nameGap: 26,
       axisLabel: { formatter: '{value} M', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
@@ -59,7 +59,7 @@ export default function ChartMargin({ filter }) {
   }), [pts, maxOmzet, avgMargin]);
 
   return (
-    <section className="chart-card span-6 lg:col-span-8">
+    <section className="chart-card span-6 lg:col-span-6">
       <div className="chart-head">
         <h2 className="chart-title">
           {mr && bp ? (
@@ -67,7 +67,7 @@ export default function ChartMargin({ filter }) {
           ) : 'Perbandingan omzet dan margin kotor per departemen'}
         </h2>
       </div>
-      <EChartBox option={option} height={280} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
+      <EChartBox option={option} height={235} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
     </section>
   );
 }

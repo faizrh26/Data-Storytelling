@@ -25,64 +25,48 @@ const TA = [{ v: 'all', label: 'Semua' }, ...meta.tahun.map(t => ({ v: String(t)
 const WA = [{ v: 'all', label: 'Semua' }, ...meta.wilayah.map(w => ({ v: w, label: w }))];
 const PR = [{ v: 'all', label: 'Semua' }, ...meta.profil_lokasi.map(p => ({ v: p, label: p }))];
 
-function Pill({ label, active, onClick }) {
+function GridIcon() {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap tabular-nums transition-colors ${active ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
-    >
-      {label}
-    </button>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="shrink-0">
+      <circle cx="2.5" cy="2.5" r="1.5" />
+      <circle cx="8" cy="2.5" r="1.5" />
+      <circle cx="13.5" cy="2.5" r="1.5" />
+      <circle cx="2.5" cy="8" r="1.5" />
+      <circle cx="8" cy="8" r="1.5" />
+      <circle cx="13.5" cy="8" r="1.5" />
+      <circle cx="2.5" cy="13.5" r="1.5" />
+      <circle cx="8" cy="13.5" r="1.5" />
+      <circle cx="13.5" cy="13.5" r="1.5" />
+    </svg>
   );
 }
 
-function FilterPanel({ filter, setFilter, activeCount, onReset }) {
-  const groups = [
-    { label: 'Tahun', opts: TA, value: filter.tahun, onPick: (v) => setFilter((f) => ({ ...f, tahun: v })) },
-    { label: 'Wilayah', opts: WA, value: filter.wilayah, onPick: (v) => setFilter((f) => ({ ...f, wilayah: v })) },
-    { label: 'Profil Lokasi', opts: PR, value: filter.profil, onPick: (v) => setFilter((f) => ({ ...f, profil: v })) },
-  ];
+function FilterSelect({ label, opts, value, onChange }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)]" role="region" aria-label="Filter dashboard">
-      <div className="space-y-3">
-        {groups.map(g => (
-          <div key={g.label} className="flex items-start gap-4 flex-wrap">
-            <p className="text-[11px] font-semibold text-muted uppercase tracking-[0.08em] w-32 shrink-0 pt-2">{g.label}</p>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Pilih ${g.label}`}>
-              {g.opts.map(o => (
-                <Pill key={o.v} label={o.label} active={g.value === o.v} onClick={() => g.onPick(o.v)} />
-              ))}
-            </div>
-          </div>
+    <label className="inline-flex items-center gap-1.5 min-h-8 pl-3 pr-2 py-1 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
+      {label}:
+      <select
+        aria-label={`Filter ${label}`}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="bg-transparent text-xs font-semibold text-ink outline-none cursor-pointer tabular-nums"
+      >
+        {opts.map((o) => (
+          <option key={o.v} value={o.v}>{o.label}</option>
         ))}
-      </div>
-      <div className="flex items-center gap-2 mt-4">
-        <span className="text-xs text-muted tabular-nums">Filter aktif: {activeCount}/3 (Tahun, Wilayah, Profil)</span>
-        <button
-          type="button"
-          onClick={onReset}
-          className="ml-auto min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-ink hover:bg-gray-50"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
+      </select>
+    </label>
   );
 }
 
 export default function App() {
   const [filter, setFilter] = useState({ tahun: 'all', wilayah: 'all', profil: 'all' });
   const [view, setView] = useState('ringkasan');
-  const [filterOpen, setFilterOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
   const activeCount = (filter.tahun !== 'all' ? 1 : 0) + (filter.wilayah !== 'all' ? 1 : 0) + (filter.profil !== 'all' ? 1 : 0);
-  const viewIndex = Math.max(0, VIEWS.findIndex((v) => v.id === view));
-  const activeView = VIEWS[viewIndex];
+  const activeView = VIEWS[Math.max(0, VIEWS.findIndex((v) => v.id === view))];
 
-  // Satu popover tema: bisa dibuka dari tombol 3x3 maupun pill tema aktif.
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -97,39 +81,25 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink font-sans tabular-nums">
-      <header className="bg-white border-b border-gray-200 px-6 py-3.5 sticky top-0 z-20">
-        <div className="max-w-[1280px] mx-auto flex items-center gap-4">
-          <div ref={menuRef} className="flex items-center gap-3 relative min-w-0">
+      <header className="bg-white border-b border-gray-200 px-4 py-2 sticky top-0 z-20">
+        <div className="max-w-[1440px] mx-auto flex items-center gap-3 flex-wrap">
+          <div ref={menuRef} className="relative min-w-0">
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-haspopup="menu"
               aria-label="Menu tema"
-              className="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 grid grid-cols-3 grid-rows-3 place-items-center p-2.5 shrink-0"
+              className="flex items-center gap-2.5 min-w-0 max-w-[320px] h-10 px-2.5 rounded-xl hover:bg-gray-100 text-ink"
             >
-              {Array.from({ length: 9 }, (_, i) => (
-                <span key={i} className="w-1 h-1 rounded-full bg-gray-800" aria-hidden="true" />
-              ))}
+              <span className="w-9 h-9 rounded-xl bg-gray-100 shrink-0 flex items-center justify-center">
+                <GridIcon />
+              </span>
+              <span className="min-w-0 truncate text-sm font-bold leading-tight text-left">
+                PHI Minimart · {activeView.label}
+                <span aria-hidden="true" className="text-muted text-[11px] font-semibold ml-1">▾</span>
+              </span>
             </button>
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-sm font-bold leading-tight">PHI Minimart - Sales Dashboard</p>
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen((o) => !o)}
-                  aria-expanded={menuOpen}
-                  aria-haspopup="menu"
-                  className="inline-flex items-center gap-1.5 min-h-7 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold hover:bg-blue-100"
-                >
-                  Tema {viewIndex + 1}: {activeView.label}
-                  <span aria-hidden="true" className="text-[10px] leading-none">▾</span>
-                </button>
-              </div>
-              <p className="text-xs text-muted tabular-nums">2008-2012 · 30 Cabang</p>
-            </div>
-
             {menuOpen && (
               <div role="menu" aria-label="Pilih tema" className="absolute left-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-lg border border-gray-200 p-1.5 z-30">
                 {VIEWS.map((v, i) => {
@@ -155,34 +125,34 @@ export default function App() {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setFilterOpen((o) => !o)}
-            aria-expanded={filterOpen}
-            className="ml-auto shrink-0 min-h-9 px-4 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-ink hover:bg-gray-50 inline-flex items-center gap-2"
-          >
-            Filter Data
+          <span className="hidden sm:inline text-xs text-muted tabular-nums shrink-0">2008-2012 · 30 Cabang</span>
+
+          <div className="ml-auto flex items-center gap-2 flex-wrap" role="group" aria-label="Filter dashboard">
+            <FilterSelect label="Tahun" opts={TA} value={filter.tahun} onChange={(v) => setFilter((f) => ({ ...f, tahun: v }))} />
+            <FilterSelect label="Wilayah" opts={WA} value={filter.wilayah} onChange={(v) => setFilter((f) => ({ ...f, wilayah: v }))} />
+            <FilterSelect label="Profil" opts={PR} value={filter.profil} onChange={(v) => setFilter((f) => ({ ...f, profil: v }))} />
             {activeCount > 0 && (
-              <span className="inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-white text-[11px] tabular-nums">{activeCount}</span>
+              <button
+                type="button"
+                onClick={() => setFilter({ tahun: 'all', wilayah: 'all', profil: 'all' })}
+                aria-label={`Reset filter, ${activeCount} aktif`}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-gray-200 bg-white text-ink hover:bg-gray-50"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7" />
+                  <path d="M3 4v5h5" />
+                </svg>
+              </button>
             )}
-          </button>
+          </div>
         </div>
       </header>
 
-      <main className="max-w-[1280px] mx-auto px-6 py-6">
-        {filterOpen && (
-          <FilterPanel
-            filter={filter}
-            setFilter={setFilter}
-            activeCount={activeCount}
-            onReset={() => setFilter({ tahun: 'all', wilayah: 'all', profil: 'all' })}
-          />
-        )}
-
+      <main className="max-w-[1440px] mx-auto px-4 py-3">
         {view === 'ringkasan' && (
           <>
             <Page1Overview filter={filter} />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 mt-3">
               <ChartPeakGauge filter={filter} />
               <ChartExpansion filter={filter} />
               <ChartPayday filter={filter} />
@@ -192,16 +162,16 @@ export default function App() {
         )}
 
         {view === 'alur' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
             <ChartSankey filter={filter} />
-            <ChartRegion filter={filter} />
             <ChartProfilShare filter={filter} />
+            <ChartRegion filter={filter} />
             <ChartTopBranches filter={filter} />
           </div>
         )}
 
         {view === 'kategori' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3">
             <ChartMargin filter={filter} />
             <ChartCategory filter={filter} />
             <ChartHolidayCurves filter={filter} />
