@@ -50,7 +50,7 @@ export default function ChartCategory() {
         </h2>
         <span className="scope-badge">Nasional 2008-2012 · same-store</span>
       </div>
-      <EChartBox option={option} ariaLabel="Bar horizontal Top 5 dan Bottom 5 kategori same-store rasio 2012 vs 2008, terbesar di atas" />
+      <EChartBox option={option} height={280} ariaLabel="Bar horizontal Top 5 dan Bottom 5 kategori same-store rasio 2012 vs 2008, terbesar di atas" />
     </section>
   );
 }

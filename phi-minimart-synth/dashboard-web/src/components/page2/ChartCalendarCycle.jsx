@@ -73,7 +73,7 @@ export default function ChartCalendarCycle({ filter }) {
         </h2>
         <span className="scope-badge">2008-2012 · filter Wilayah &amp; Profil</span>
       </div>
-      <EChartBox option={option} height={380} ariaLabel="Dua panel: garis tanggal 1-31 dan bar Senin sampai Minggu omzet harian rata-rata dalam Rp juta, Jumat tertinggi" />
+      <EChartBox option={option} height={280} ariaLabel="Dua panel: garis tanggal 1-31 dan bar Senin sampai Minggu omzet harian rata-rata dalam Rp juta, Jumat tertinggi" />
     </section>
   );
 }

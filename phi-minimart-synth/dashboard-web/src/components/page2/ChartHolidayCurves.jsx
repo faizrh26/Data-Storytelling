@@ -72,7 +72,7 @@ export default function ChartHolidayCurves() {
         </h2>
         <span className="scope-badge">Agregat nasional 2008-2012</span>
       </div>
-      <EChartBox option={option} height={360} ariaLabel="Garis indeks belanja H-14 sampai H+7 untuk empat hari raya, tanpa hijau, dengan garis Baseline 100 dan garis vertikal Hari H" />
+      <EChartBox option={option} height={280} ariaLabel="Garis indeks belanja H-14 sampai H+7 untuk empat hari raya, tanpa hijau, dengan garis Baseline 100 dan garis vertikal Hari H" />
     </section>
   );
 }

@@ -42,7 +42,7 @@ export default function ChartRegion({ filter }) {
           ) : 'Omzet per cabang per wilayah'}
         </h2>
       </div>
-      <EChartBox option={option} ariaLabel="Bar horizontal omzet per cabang per tahun per wilayah, wilayah tertinggi di atas" />
+      <EChartBox option={option} height={280} ariaLabel="Bar horizontal omzet per cabang per tahun per wilayah, wilayah tertinggi di atas" />
     </section>
   );
 }

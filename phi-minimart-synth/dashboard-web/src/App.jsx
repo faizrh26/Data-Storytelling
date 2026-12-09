@@ -5,6 +5,7 @@ import Page1Overview from './components/page1/Page1Overview';
 import Page2Trends from './components/page2/Page2Trends';
 import ChartExpansion from './components/page1/ChartExpansion';
 import ChartRegion from './components/page1/ChartRegion';
+import ChartSankey from './components/page1/ChartSankey';
 import ChartMargin from './components/page1/ChartMargin';
 import ChartCategory from './components/page1/ChartCategory';
 import ChartCalendarCycle from './components/page2/ChartCalendarCycle';
@@ -176,6 +177,7 @@ export default function App() {
 
         {view === 'alur' && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
+            <ChartSankey filter={filter} />
             <ChartRegion filter={filter} />
           </div>
         )}

@@ -87,7 +87,7 @@ export default function ChartSeasonality() {
         </h2>
         <span className="scope-badge">Agregat nasional 2008-2012</span>
       </div>
-      <EChartBox option={option} height={360} ariaLabel="Garis indeks musiman bulanan 5 kategori, biru untuk Kurma dan Alat Tulis, garis putus-putus indeks 100" />
+      <EChartBox option={option} height={280} ariaLabel="Garis indeks musiman bulanan 5 kategori, biru untuk Kurma dan Alat Tulis, garis putus-putus indeks 100" />
     </section>
   );
 }

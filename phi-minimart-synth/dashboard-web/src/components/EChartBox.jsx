@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useMemo } from 'react';
 import * as echarts from 'echarts';
 import { bentoTooltip, bentoAxis, bentoText } from '../lib/echartsTheme';
 
-export default function EChartBox({ option, height = 360, ariaLabel = 'Grafik ECharts' }) {
+export default function EChartBox({ option, height = 280, ariaLabel = 'Grafik ECharts' }) {
   const ref = useRef(null);
+  const chartRef = useRef(null);
   const merged = useMemo(() => {
     if (!option) return option;
     const hasTooltip = Boolean(option.tooltip);
@@ -15,14 +16,25 @@ export default function EChartBox({ option, height = 360, ariaLabel = 'Grafik EC
       yAxis: Array.isArray(option.yAxis) ? option.yAxis.map(a => ({ ...bentoAxis, ...a })) : (option.yAxis ? { ...bentoAxis, ...option.yAxis } : option.yAxis),
     };
   }, [option]);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const chart = echarts.init(el, null, { renderer: 'canvas' });
+    chartRef.current = chart;
     chart.setOption(merged, true);
     const ro = new ResizeObserver(() => chart.resize());
     ro.observe(el);
-    return () => { ro.disconnect(); chart.dispose(); };
+    // Force resize after tab switch mounts the chart
+    const raf = requestAnimationFrame(() => chart.resize());
+    window.addEventListener('resize', () => chart.resize());
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); chart.dispose(); chartRef.current = null; };
   }, [merged]);
-  return <div ref={ref} className="echart-box" style={{ height }} role="img" aria-label={ariaLabel} />;
+
+  // Also resize when height prop changes (tab switch may mount with fixed height)
+  useEffect(() => {
+    if (chartRef.current) chartRef.current.resize();
+  }, [height]);
+
+  return <div ref={ref} className="echart-box h-[280px] w-full" style={{ height }} role="img" aria-label={ariaLabel} />;
 }

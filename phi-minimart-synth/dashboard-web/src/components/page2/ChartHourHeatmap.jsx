@@ -103,7 +103,7 @@ export default function ChartHourHeatmap({ filter }) {
           Jam ramai terbagi tiga gelombang per profil: <span className="kw-accent">Perkantoran 12.00, Kawasan &amp; Perumahan 18.00, Wisata &amp; Kampus 20.00</span>
         </h2>
       </div>
-      <EChartBox option={option} height={460} ariaLabel="Small multiples garis jam ramai per profil lokasi, judul di tiap panel menandai nama profil dan jam puncak" />
+      <EChartBox option={option} height={280} ariaLabel="Small multiples garis jam ramai per profil lokasi, judul di tiap panel menandai nama profil dan jam puncak" />
     </section>
   );
 }

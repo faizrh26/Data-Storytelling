@@ -67,7 +67,7 @@ export default function ChartMargin({ filter }) {
           ) : 'Perbandingan omzet dan margin kotor per departemen'}
         </h2>
       </div>
-      <EChartBox option={option} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
+      <EChartBox option={option} height={280} ariaLabel="Scatter omzet vs margin persen per departemen, Makanan Ringan biru dan Bahan Pokok dan Masak oranye" />
     </section>
   );
 }

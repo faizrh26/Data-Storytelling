@@ -11,6 +11,7 @@ import {
   normalizeHourlyHeatmap,
   aggregateCalendarCycle,
   computeProfilePeaks,
+  aggregateSankey,
 } from '../src/utils/chartTransforms.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -148,6 +149,24 @@ describe('aggregateCalendarCycle (ChartCalendarCycle)', () => {
     // Jumat (indeks 4 dalam urutan Mon-Sun) tertinggi; Sabtu/Minggu tidak jauh di atas hari kerja
     assert.equal(dowVals[4], Math.max(...dowVals));
     assert.ok(dowVals[6] <= dowVals[4] + 5); // Minggu <= Jumat
+  });
+});
+
+describe('aggregateSankey 2-level Wilayah -> Departemen', () => {
+  const rows = load('departemen.json', 'rows');
+  it('nodes hanya Wilayah + Departemen, setiap link punya value >0 dan share menjumlah ~100%', () => {
+    const { nodes, links, totalM } = aggregateSankey(rows, { tahun: 'all', wilayah: 'all', profil: 'all' });
+    assert.ok(nodes.length >= 10);
+    assert.ok(links.length > 0);
+    assert.ok(totalM > 0);
+    const shareSum = links.reduce((s, l) => s + l.share, 0);
+    assert.ok(Math.abs(shareSum - 100) <= 1.5, `shareSum=${shareSum}`);
+    assert.ok(links.every(l => l.value > 0));
+  });
+  it('filter wilayah hanya menghasilkan wilayah itu', () => {
+    const { nodes } = aggregateSankey(rows, { tahun: 'all', wilayah: 'Jawa', profil: 'all' });
+    const wilayahNodes = nodes.filter(n => n.group === 'Wilayah');
+    assert.deepEqual(wilayahNodes.map(n => n.name), ['Jawa']);
   });
 });
 

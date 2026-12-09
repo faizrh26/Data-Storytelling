@@ -1,6 +1,31 @@
 // Chart transforms murni untuk pengujian otomatis (tanpa React/ECharts).
 // Semua fungsi menerima baris JSON mentah + filter global { tahun, wilayah, profil }.
 
+export function aggregateSankey(rows, filter) {
+  const f = (r) => matchesFilter(r, filter);
+  const byKey = {};
+  for (const r of rows.filter(f)) {
+    const key = `${r.wilayah}|${r.nama_departemen}`;
+    byKey[key] = (byKey[key] || 0) + (r.omzet || 0);
+  }
+  const entries = Object.entries(byKey).map(([k, v]) => {
+    const [wilayah, departemen] = k.split('|');
+    return { wilayah, departemen, omzet: v, omzetM: +(v / 1e9).toFixed(2) };
+  }).sort((a, b) => b.omzet - a.omzet);
+  const total = entries.reduce((s, e) => s + e.omzet, 0) || 1;
+  const nodesMap = new Map();
+  const links = [];
+  for (const e of entries) {
+    if (!nodesMap.has(e.wilayah)) nodesMap.set(e.wilayah, { name: e.wilayah, group: 'Wilayah', total: 0 });
+    if (!nodesMap.has(e.departemen)) nodesMap.set(e.departemen, { name: e.departemen, group: 'Departemen', total: 0 });
+    nodesMap.get(e.wilayah).total += e.omzet;
+    nodesMap.get(e.departemen).total += e.omzet;
+    links.push({ source: e.wilayah, target: e.departemen, value: +(e.omzet / 1e9).toFixed(2), share: +((e.omzet / total) * 100).toFixed(1) });
+  }
+  const nodes = [...nodesMap.values()].map(n => ({ ...n, omzetM: +(n.total / 1e9).toFixed(2), share: +((n.total / total) * 100).toFixed(1) }));
+  return { nodes, links, totalM: +(total / 1e9).toFixed(2) };
+}
+
 function matchesFilter(r, filter) {
   if (filter.tahun !== 'all' && filter.tahun !== undefined && filter.tahun !== null) {
     if (r.tahun !== Number(filter.tahun)) return false;

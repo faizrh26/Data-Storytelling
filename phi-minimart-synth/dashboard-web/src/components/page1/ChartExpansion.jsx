@@ -95,7 +95,7 @@ export default function ChartExpansion({ filter }) {
             : <>18 cabang baru menyumbang <span className="kw-accent">{shareTotal}%</span> omzet pada filter terpilih</>}
         </h2>
       </div>
-      <EChartBox option={option} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
+      <EChartBox option={option} height={280} ariaLabel="Grafik garis omzet kuartalan 2008-2012: 12 cabang lama abu-abu vs 18 cabang baru biru, dengan label di ujung garis" />
     </section>
   );
 }
