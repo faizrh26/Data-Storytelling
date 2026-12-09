@@ -12,6 +12,9 @@ import {
   aggregateCalendarCycle,
   computeProfilePeaks,
   aggregateSankey,
+  aggregateProfilShare,
+  aggregateTopBranches,
+  aggregateTimeSlot,
 } from '../src/utils/chartTransforms.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -167,6 +170,32 @@ describe('aggregateSankey 2-level Wilayah -> Departemen', () => {
     const { nodes } = aggregateSankey(rows, { tahun: 'all', wilayah: 'Jawa', profil: 'all' });
     const wilayahNodes = nodes.filter(n => n.group === 'Wilayah');
     assert.deepEqual(wilayahNodes.map(n => n.name), ['Jawa']);
+  });
+});
+
+describe('aggregateProfilShare & aggregateTopBranches (View 2)', () => {
+  const rows = load('wilayah_profil.json', 'rows');
+  it('share profil menjumlah 100% dan berisi 6 profil', () => {
+    const shares = aggregateProfilShare(rows, { tahun: 'all', wilayah: 'all', profil: 'all' });
+    assert.equal(shares.length, 6);
+    const sum = shares.reduce((s, p) => s + p.share, 0);
+    assert.ok(Math.abs(sum - 100) <= 1, `sum=${sum}`);
+  });
+  it('TopBranches terurut descending dan maks 8', () => {
+    const tops = aggregateTopBranches(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, 8);
+    assert.equal(tops.length, 8);
+    for (let i = 1; i < tops.length; i++) assert.ok(tops[i - 1].omzet >= tops[i].omzet);
+  });
+});
+
+describe('aggregateTimeSlot (Gauge interaktif)', () => {
+  const rows = load('jam_profil.json', 'hourly');
+  it('slot 16-20 lebih besar dari slot 20-23 dan pct valid', () => {
+    const a = aggregateTimeSlot(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, [16, 20]);
+    const b = aggregateTimeSlot(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, [20, 23]);
+    assert.ok(a.struk > b.struk, `a=${a.struk} b=${b.struk}`);
+    assert.ok(a.pct > 0 && a.pct <= 100);
+    assert.ok(a.peakHour >= 16 && a.peakHour < 20);
   });
 });
 

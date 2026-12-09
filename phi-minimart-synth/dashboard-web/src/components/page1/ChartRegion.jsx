@@ -21,7 +21,7 @@ export default function ChartRegion({ filter }) {
           return `${d.wilayah}<br/>Omzet/cabang/tahun Rp ${d.omzet_per_cabang_M.toFixed(2)} M<br/>Total Rp ${d.omzet_M.toFixed(2)} M · ${d.cabang} cabang aktif (${latestYear})`;
         },
       },
-      grid: { left: 110, right: 40, top: 24, bottom: 28 },
+      grid: { left: 110, right: 40, top: 12, bottom: 16, containLabel: true },
       xAxis: { type: 'value', axisLabel: { formatter: '{value} M', color: '#6B7280', fontSize: 11 }, splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } } },
       yAxis: { type: 'category', data: arr.map((a) => a.wilayah), inverse: true, axisLabel: { fontSize: 12, color: '#111827' } },
       series: [{

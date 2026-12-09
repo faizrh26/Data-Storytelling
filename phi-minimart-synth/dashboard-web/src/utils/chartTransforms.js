@@ -206,3 +206,66 @@ export function aggregateCalendarCycle(data, filter) {
     saturdayDelta: weekdayAvg ? +(((dowVals[5] - weekdayAvg) / weekdayAvg) * 100).toFixed(1) : 0,
   };
 }
+
+export function aggregateTopBranches(rows, filter, n = 8) {
+  const f = (r) => matchesFilter(r, filter);
+  const byKey = {};
+  for (const r of rows.filter(f)) {
+    const key = `${r.wilayah}|${r.profil_lokasi}`;
+    if (!byKey[key]) byKey[key] = { wilayah: r.wilayah, profil: r.profil_lokasi, omzet: 0, struk: 0, cabang: 0, branchYears: 0, latestYear: r.tahun };
+    byKey[key].omzet += r.omzet || 0;
+    byKey[key].struk += r.struk_cnt || 0;
+    byKey[key].branchYears += r.jumlah_cabang || 0;
+    if (r.tahun > byKey[key].latestYear) { byKey[key].latestYear = r.tahun; byKey[key].cabang = r.jumlah_cabang || 0; }
+    else if (r.tahun === byKey[key].latestYear) { byKey[key].cabang += r.jumlah_cabang || 0; }
+  }
+  return Object.values(byKey)
+    .map(v => ({
+      ...v,
+      omzetM: +(v.omzet / 1e9).toFixed(2),
+      omzet_per_cabang_M: v.branchYears ? +(v.omzet / v.branchYears / 1e9).toFixed(2) : 0,
+      avgTicket: v.struk ? Math.round(v.omzet / v.struk) : 0,
+    }))
+    .sort((a, b) => b.omzet - a.omzet)
+    .slice(0, n);
+}
+
+export function aggregateProfilShare(rows, filter) {
+  const f = (r) => matchesFilter(r, filter);
+  const byProfil = {};
+  const strukByProfil = {};
+  for (const r of rows.filter(f)) {
+    byProfil[r.profil_lokasi] = (byProfil[r.profil_lokasi] || 0) + (r.omzet || 0);
+    strukByProfil[r.profil_lokasi] = (strukByProfil[r.profil_lokasi] || 0) + (r.struk_cnt || 0);
+  }
+  const total = Object.values(byProfil).reduce((s, v) => s + v, 0) || 1;
+  return Object.entries(byProfil)
+    .map(([profil, omzet]) => ({ profil, omzet, omzetM: +(omzet / 1e9).toFixed(2), share: +((omzet / total) * 100).toFixed(1), struk: strukByProfil[profil] || 0 }))
+    .sort((a, b) => b.omzet - a.omzet);
+}
+
+export function aggregateTimeSlot(rows, filter, slot) {
+  const f = (r) => matchesFilter(r, filter);
+  const [a, b] = slot;
+  let struk = 0;
+  let totalStruk = 0;
+  let peakHour = -1;
+  let peakRaw = -1;
+  const perHour = {};
+  for (const r of rows.filter(f)) {
+    totalStruk += r.struk_cnt || 0;
+    perHour[r.jam] = (perHour[r.jam] || 0) + (r.struk_cnt || 0);
+  }
+  for (let h = a; h < b; h++) {
+    const raw = perHour[h] || 0;
+    struk += raw;
+    if (raw > peakRaw) { peakRaw = raw; peakHour = h; }
+  }
+  return {
+    slotLabel: `${String(a).padStart(2, '0')}-${String(b).padStart(2, '0')}`,
+    struk,
+    pct: totalStruk ? +((struk / totalStruk) * 100).toFixed(1) : 0,
+    peakHour,
+    strukLabel: struk >= 1e6 ? `${(struk / 1e6).toFixed(2)} jt` : `${Math.round(struk / 1e3)} rb`,
+  };
+}
