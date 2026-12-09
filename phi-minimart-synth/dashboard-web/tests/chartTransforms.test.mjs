@@ -15,6 +15,7 @@ import {
   aggregateProfilShare,
   aggregateTopBranches,
   aggregateTimeSlot,
+  aggregateSlotShares,
 } from '../src/utils/chartTransforms.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -92,7 +93,7 @@ describe('selectCategoryGrowth (ChartCategory)', () => {
   });
 });
 
-describe('normalizeHourlyHeatmap (ChartHourHeatmap)', () => {
+describe('normalizeHourlyHeatmap (profil jam)', () => {
   const rows = load('jam_profil.json', 'hourly');
   it('persentase per profil berjumlah ~100%', () => {
     const { cells } = normalizeHourlyHeatmap(rows, { tahun: 'all', wilayah: 'all', profil: 'all' });
@@ -109,7 +110,7 @@ describe('normalizeHourlyHeatmap (ChartHourHeatmap)', () => {
   });
 });
 
-describe('computeProfilePeaks (ChartHourHeatmap small multiples)', () => {
+describe('computeProfilePeaks (puncak per profil)', () => {
   const rows = load('jam_profil.json', 'hourly');
   const PROFILES = ['Kampus', 'Kawasan industri', 'Kota komoditas', 'Perkantoran', 'Perumahan', 'Wisata'];
   it('jam puncak: Perkantoran 12, Kawasan industri 18 (7 tie-break), Perumahan 18, Wisata 20, Kampus 20', () => {
@@ -135,7 +136,7 @@ describe('computeProfilePeaks (ChartHourHeatmap small multiples)', () => {
   });
 });
 
-describe('aggregateCalendarCycle (ChartCalendarCycle)', () => {
+describe('aggregateCalendarCycle (pola gajian dan hari)', () => {
   const data = load('siklus_kalender.json');
   it('31 nilai domestik dan 7 nilai mingguan dalam Rp juta/hari', () => {
     const { domVals, dowVals } = aggregateCalendarCycle(data, { wilayah: 'all', profil: 'all' });
@@ -196,6 +197,42 @@ describe('aggregateTimeSlot (Gauge interaktif)', () => {
     assert.ok(a.struk > b.struk, `a=${a.struk} b=${b.struk}`);
     assert.ok(a.pct > 0 && a.pct <= 100);
     assert.ok(a.peakHour >= 16 && a.peakHour < 20);
+  });
+});
+
+describe('aggregateSlotShares (busur empat blok waktu)', () => {
+  const rows = load('jam_profil.json', 'hourly');
+  const BLOCKS = [
+    { label: '07-11', range: [7, 11] },
+    { label: '11-16', range: [11, 16] },
+    { label: '16-20', range: [16, 20] },
+    { label: '20-23', range: [20, 23] },
+  ];
+  it('keempat porsi berjumlah 100% dan blok 16-20 terbesar', () => {
+    const blocks = aggregateSlotShares(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, BLOCKS);
+    assert.equal(blocks.length, 4);
+    const sum = blocks.reduce((s, b) => s + b.share, 0);
+    assert.ok(Math.abs(sum - 100) <= 0.2, `sum=${sum}`);
+    const peak = blocks.reduce((a, b) => (b.share > a.share ? b : a));
+    assert.equal(peak.label, '16-20');
+  });
+  it('badge delta memakai acuan 25% dan blok sepi bernilai negatif', () => {
+    const blocks = aggregateSlotShares(rows, { tahun: 'all', wilayah: 'all', profil: 'all' }, BLOCKS);
+    for (const b of blocks) {
+      const expect = Number((((b.share - 25) / 25) * 100).toFixed(0));
+      assert.equal(b.deltaVsAvg, expect, `${b.label}: share=${b.share}`);
+    }
+    const malam = blocks.find((b) => b.label === '20-23');
+    assert.ok(malam.deltaVsAvg < 0 && malam.busy === false);
+    const puncak = blocks.find((b) => b.label === '16-20');
+    assert.ok(puncak.deltaVsAvg > 0 && puncak.busy === true);
+  });
+  it('filter satu profil tetap menghasilkan empat blok dengan jumlah 100%', () => {
+    const blocks = aggregateSlotShares(rows, { tahun: 'all', wilayah: 'all', profil: 'Perkantoran' }, BLOCKS);
+    const sum = blocks.reduce((s, b) => s + b.share, 0);
+    assert.equal(blocks.length, 4);
+    assert.ok(Math.abs(sum - 100) <= 0.2, `sum=${sum}`);
+    assert.ok(blocks.every((b) => b.struk > 0));
   });
 });
 

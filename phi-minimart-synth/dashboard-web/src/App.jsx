@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import meta from './data/meta.json';
 import ActionStrip from './components/ActionStrip';
 import Page1Overview from './components/page1/Page1Overview';
@@ -10,8 +10,8 @@ import ChartProfilShare from './components/page1/ChartProfilShare';
 import ChartTopBranches from './components/page1/ChartTopBranches';
 import ChartMargin from './components/page1/ChartMargin';
 import ChartCategory from './components/page1/ChartCategory';
-import ChartCalendarCycle from './components/page2/ChartCalendarCycle';
-import ChartHourHeatmap from './components/page2/ChartHourHeatmap';
+import ChartPayday from './components/page1/ChartPayday';
+import ChartWeekday from './components/page1/ChartWeekday';
 import ChartHolidayCurves from './components/page2/ChartHolidayCurves';
 import ChartSeasonality from './components/page2/ChartSeasonality';
 
@@ -77,64 +77,89 @@ export default function App() {
   const [view, setView] = useState('ringkasan');
   const [filterOpen, setFilterOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   const activeCount = (filter.tahun !== 'all' ? 1 : 0) + (filter.wilayah !== 'all' ? 1 : 0) + (filter.profil !== 'all' ? 1 : 0);
+  const viewIndex = Math.max(0, VIEWS.findIndex((v) => v.id === view));
+  const activeView = VIEWS[viewIndex];
+
+  // Satu popover tema: bisa dibuka dari tombol 3x3 maupun pill tema aktif.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onClick = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [menuOpen]);
 
   return (
     <div className="min-h-screen bg-canvas text-ink font-sans tabular-nums">
       <header className="bg-white border-b border-gray-200 px-6 py-3.5 sticky top-0 z-20">
-        <div className="max-w-[1280px] mx-auto flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-3 relative">
+        <div className="max-w-[1280px] mx-auto flex items-center gap-4">
+          <div ref={menuRef} className="flex items-center gap-3 relative min-w-0">
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
+              aria-haspopup="menu"
               aria-label="Menu tema"
-              className="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 grid grid-cols-3 place-items-center p-2.5"
+              className="w-9 h-9 rounded-xl bg-gray-100 hover:bg-gray-200 grid grid-cols-3 grid-rows-3 place-items-center p-2.5 shrink-0"
             >
-              <span className="grid grid-cols-3 gap-1 place-items-center" aria-hidden="true">
-                {Array.from({ length: 9 }, (_, i) => (<span key={i} className="w-1 h-1 rounded-full bg-gray-800" />))}
-              </span>
+              {Array.from({ length: 9 }, (_, i) => (
+                <span key={i} className="w-1 h-1 rounded-full bg-gray-800" aria-hidden="true" />
+              ))}
             </button>
-            {menuOpen && (
-              <div className="absolute left-0 top-full mt-2 w-60 bg-white rounded-2xl shadow-lg border border-gray-200 p-1.5 z-30">
-                {VIEWS.map((v, i) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => { setView(v.id); setMenuOpen(false); }}
-                    className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 ${view === v.id ? 'bg-gray-900 text-white' : 'text-ink hover:bg-gray-50'}`}
-                  >
-                    <span className="text-[11px] tabular-nums opacity-60">{i + 1}.</span> {v.label}
-                  </button>
-                ))}
+
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <p className="text-sm font-bold leading-tight">PHI Minimart - Sales Dashboard</p>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen((o) => !o)}
+                  aria-expanded={menuOpen}
+                  aria-haspopup="menu"
+                  className="inline-flex items-center gap-1.5 min-h-7 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold hover:bg-blue-100"
+                >
+                  Tema {viewIndex + 1}: {activeView.label}
+                  <span aria-hidden="true" className="text-[10px] leading-none">▾</span>
+                </button>
               </div>
-            )}
-            <div>
-              <p className="text-sm font-bold leading-tight">PHI Minimart - Sales Dashboard</p>
               <p className="text-xs text-muted tabular-nums">2008-2012 · 30 Cabang</p>
             </div>
-          </div>
 
-          <nav className="flex bg-gray-100 p-1 rounded-full mx-auto" aria-label="Pilih view">
-            {VIEWS.map(v => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => setView(v.id)}
-                aria-current={view === v.id ? 'page' : undefined}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${view === v.id ? 'bg-white text-ink shadow-[0_1px_3px_rgba(16,24,40,0.08)]' : 'text-muted hover:text-ink'}`}
-                title={v.sub}
-              >
-                {v.label}
-              </button>
-            ))}
-          </nav>
+            {menuOpen && (
+              <div role="menu" aria-label="Pilih tema" className="absolute left-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-lg border border-gray-200 p-1.5 z-30">
+                {VIEWS.map((v, i) => {
+                  const on = view === v.id;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={on}
+                      onClick={() => { setView(v.id); setMenuOpen(false); }}
+                      className={`w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 ${on ? 'bg-gray-900 text-white' : 'text-ink hover:bg-gray-50'}`}
+                    >
+                      <span className="text-[11px] tabular-nums opacity-60 mt-0.5">{i + 1}.</span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-semibold">{v.label}</span>
+                        <span className={`block text-[11px] ${on ? 'text-white/70' : 'text-muted'}`}>{v.sub}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
             onClick={() => setFilterOpen((o) => !o)}
             aria-expanded={filterOpen}
-            className="min-h-9 px-4 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-ink hover:bg-gray-50 inline-flex items-center gap-2"
+            className="ml-auto shrink-0 min-h-9 px-4 py-1.5 rounded-full text-xs font-semibold border border-gray-200 bg-white text-ink hover:bg-gray-50 inline-flex items-center gap-2"
           >
             Filter Data
             {activeCount > 0 && (
@@ -160,8 +185,8 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
               <ChartPeakGauge filter={filter} />
               <ChartExpansion filter={filter} />
-              <ChartCalendarCycle filter={filter} />
-              <ChartHourHeatmap filter={filter} />
+              <ChartPayday filter={filter} />
+              <ChartWeekday filter={filter} />
             </div>
           </>
         )}

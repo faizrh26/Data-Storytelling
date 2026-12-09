@@ -269,3 +269,45 @@ export function aggregateTimeSlot(rows, filter, slot) {
     strukLabel: struk >= 1e6 ? `${(struk / 1e6).toFixed(2)} jt` : `${Math.round(struk / 1e3)} rb`,
   };
 }
+
+function strukLabel(n) {
+  return n >= 1e6 ? `${(n / 1e6).toFixed(2)} jt` : `${Math.round(n / 1e3)} rb`;
+}
+
+// Porsi tiap blok waktu terhadap keempat blok (bukan seluruh 24 jam),
+// supaya keempat porsi berjumlah 100% dan rata-rata acuan 25% masuk akal.
+export function aggregateSlotShares(rows, filter, blocks, baseline = 25) {
+  const filtered = rows.filter((r) => matchesFilter(r, filter));
+  const perHour = {};
+  let total = 0;
+  for (const r of filtered) {
+    const n = r.struk_cnt || 0;
+    total += n;
+    perHour[r.jam] = (perHour[r.jam] || 0) + n;
+  }
+  const raw = blocks.map((b) => {
+    const [a, z] = b.range;
+    let struk = 0;
+    let peakHour = a;
+    let peakRaw = -1;
+    for (let h = a; h < z; h++) {
+      const n = perHour[h] || 0;
+      struk += n;
+      if (n > peakRaw) { peakRaw = n; peakHour = h; }
+    }
+    return { label: b.label, range: b.range, struk, peakHour };
+  });
+  const sumBlocks = raw.reduce((s, b) => s + b.struk, 0);
+  return raw.map((b) => {
+    const share = sumBlocks ? +((b.struk / sumBlocks) * 100).toFixed(1) : 0;
+    return {
+      ...b,
+      share,
+      pctAll: total ? +((b.struk / total) * 100).toFixed(1) : 0,
+      deltaVsAvg: +(((share - baseline) / baseline) * 100).toFixed(0),
+      baseline,
+      strukLabel: strukLabel(b.struk),
+      busy: share > baseline,
+    };
+  });
+}
