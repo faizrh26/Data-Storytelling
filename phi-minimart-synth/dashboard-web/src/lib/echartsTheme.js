@@ -1,5 +1,7 @@
 // Light Bento ECharts theme: warna terang, tooltip callout gelap.
 // Merujuk ke phi-minimart-synth/LIGHT_BENTO_SPEC.md section 3.
+export const CHART_FONT_FAMILY = "'Plus Jakarta Sans', sans-serif";
+
 export const BENTO_COLOR = {
   canvas: '#F5F6F8',
   card: '#FFFFFF',
@@ -17,14 +19,14 @@ export const BENTO_COLOR = {
 };
 
 export const bentoText = {
-  fontFamily: "'Plus Jakarta Sans', sans-serif",
+  fontFamily: CHART_FONT_FAMILY,
   color: BENTO_COLOR.text,
 };
 
 export const bentoAxis = {
   axisLine: { show: false },
   axisTick: { show: false },
-  axisLabel: { color: BENTO_COLOR.textMuted, fontSize: 11, fontFamily: "'Plus Jakarta Sans', sans-serif" },
+  axisLabel: { color: BENTO_COLOR.textMuted, fontSize: 11, fontFamily: CHART_FONT_FAMILY },
   splitLine: { lineStyle: { color: '#F3F4F6', type: 'dashed' } },
 };
 
@@ -33,18 +35,18 @@ export const bentoTooltip = {
   borderWidth: 0,
   borderRadius: 8,
   padding: [8, 12],
-  textStyle: { color: '#FFFFFF', fontSize: 12, fontFamily: "'Plus Jakarta Sans', sans-serif" },
+  textStyle: { color: '#FFFFFF', fontSize: 12, fontFamily: CHART_FONT_FAMILY },
   axisPointer: { type: 'line', lineStyle: { color: '#2563EB', type: 'dashed' } },
 };
 
 export const bentoBarVertical = {
   itemStyle: { borderRadius: [6, 6, 0, 0] },
-  label: { show: true, position: 'top', color: BENTO_COLOR.text, fontSize: 11, fontFamily: "'Plus Jakarta Sans', sans-serif" },
+  label: { show: true, position: 'top', color: BENTO_COLOR.text, fontSize: 11, fontFamily: CHART_FONT_FAMILY },
 };
 
 export const bentoBarHorizontal = {
   itemStyle: { borderRadius: [6, 6, 0, 0] },
-  label: { show: true, position: 'right', color: BENTO_COLOR.text, fontSize: 11, fontFamily: "'Plus Jakarta Sans', sans-serif" },
+  label: { show: true, position: 'right', color: BENTO_COLOR.text, fontSize: 11, fontFamily: CHART_FONT_FAMILY },
 };
 
 export const bentoLine = {
@@ -58,7 +60,7 @@ export const bentoLine = {
 
 export const bentoLineEndLabel = {
   show: true,
-  fontFamily: "'Plus Jakarta Sans', sans-serif",
+  fontFamily: CHART_FONT_FAMILY,
   fontSize: 11,
   color: BENTO_COLOR.text,
 };

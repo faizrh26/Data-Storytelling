@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import * as echarts from 'echarts';
-import { bentoTooltip, bentoAxis, bentoText } from '../lib/echartsTheme';
+import { bentoTooltip, bentoAxis, bentoText, CHART_FONT_FAMILY } from '../lib/echartsTheme';
 
 export default function EChartBox({ option, height = 280, fill = false, ariaLabel = 'Grafik ECharts' }) {
   const ref = useRef(null);
@@ -10,7 +10,7 @@ export default function EChartBox({ option, height = 280, fill = false, ariaLabe
     const hasTooltip = Boolean(option.tooltip);
     return {
       ...option,
-      textStyle: { ...bentoText, ...(option.textStyle || {}) },
+      textStyle: { ...bentoText, ...(option.textStyle || {}), fontFamily: CHART_FONT_FAMILY },
       tooltip: hasTooltip ? { ...bentoTooltip, ...option.tooltip } : option.tooltip,
       xAxis: Array.isArray(option.xAxis) ? option.xAxis.map(a => ({ ...bentoAxis, ...a })) : (option.xAxis ? { ...bentoAxis, ...option.xAxis } : option.xAxis),
       yAxis: Array.isArray(option.yAxis) ? option.yAxis.map(a => ({ ...bentoAxis, ...a })) : (option.yAxis ? { ...bentoAxis, ...option.yAxis } : option.yAxis),

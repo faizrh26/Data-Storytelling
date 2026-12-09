@@ -57,7 +57,7 @@ export default function ChartPeakGauge({ filter }) {
     }, {
       type: 'text',
       left: 'center',
-      top: '56%',
+      top: '62%',
       style: { text: `${slot.strukLabel} transaksi · ${slot.label}`, textAlign: 'center', fill: '#6B7280', font: '600 11px Plus Jakarta Sans, sans-serif' },
     }],
     textStyle: { fontFamily: "'Plus Jakarta Sans', sans-serif" },
